@@ -27,4 +27,27 @@
         <item quantity="other">%1$s steps</item>
     </plurals>
     <string name="back">Back</string>
+    <string name="welcome_access">Allow access to your steps</string>
+    <string name="welcome_access_reason">clearsteps reads only your steps. They stay on your phone.</string>
+    <string name="welcome_height">How tall are you?</string>
+    <string name="welcome_height_reason">Your height gives the distance. You can leave this out.</string>
+    <string name="welcome_weight">How much do you weigh?</string>
+    <string name="welcome_weight_reason">Your weight gives the calories. You can leave this out.</string>
+    <string name="welcome_goal">Your daily goal</string>
+    <string name="welcome_goal_reason">The number of steps you want to reach per day. You can change it or turn it off later.</string>
+    <string name="allow_access">Allow access</string>
+    <string name="access_granted">Access allowed.</string>
+    <string name="next">Next</string>
+    <string name="done">Done</string>
+    <string name="height_cm">Height in cm</string>
+    <string name="height_ft">Feet</string>
+    <string name="height_in">Inches</string>
+    <string name="weight_kg">Weight in kg</string>
+    <string name="weight_lb">Weight in lb</string>
+    <string name="goal_steps">Steps per day</string>
+    <string name="height_error_cm">Enter a height from 100 to 250 cm.</string>
+    <string name="height_error_ft">Enter a height from 3 ft 4 in to 8 ft 2 in.</string>
+    <string name="weight_error_kg">Enter a weight from 25 to 300 kg.</string>
+    <string name="weight_error_lb">Enter a weight from 56 to 661 lb.</string>
+    <string name="goal_error">Enter a goal from 500 to 100,000 steps.</string>
 </resources>

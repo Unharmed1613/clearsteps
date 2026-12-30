@@ -26,4 +26,27 @@
         <item quantity="other">%1$s Schritte</item>
     </plurals>
     <string name="back">Zurück</string>
+    <string name="welcome_access">Zugriff auf deine Schritte</string>
+    <string name="welcome_access_reason">clearsteps liest nur Schritte. Sie bleiben auf deinem Handy.</string>
+    <string name="welcome_height">Wie groß bist du?</string>
+    <string name="welcome_height_reason">Deine Größe ergibt die Strecke. Du kannst das auslassen.</string>
+    <string name="welcome_weight">Wie viel wiegst du?</string>
+    <string name="welcome_weight_reason">Dein Gewicht ergibt die Kalorien. Du kannst das auslassen.</string>
+    <string name="welcome_goal">Dein Tagesziel</string>
+    <string name="welcome_goal_reason">So viele Schritte willst du am Tag erreichen. Später änderbar und abschaltbar.</string>
+    <string name="allow_access">Zugriff erlauben</string>
+    <string name="access_granted">Zugriff erlaubt.</string>
+    <string name="next">Weiter</string>
+    <string name="done">Fertig</string>
+    <string name="height_cm">Größe in cm</string>
+    <string name="height_ft">Fuß</string>
+    <string name="height_in">Zoll</string>
+    <string name="weight_kg">Gewicht in kg</string>
+    <string name="weight_lb">Gewicht in lb</string>
+    <string name="goal_steps">Schritte pro Tag</string>
+    <string name="height_error_cm">Gib eine Größe von 100 bis 250 cm ein.</string>
+    <string name="height_error_ft">Gib eine Größe von 3 ft 4 in bis 8 ft 2 in ein.</string>
+    <string name="weight_error_kg">Gib ein Gewicht von 25 bis 300 kg ein.</string>
+    <string name="weight_error_lb">Gib ein Gewicht von 56 bis 661 lb ein.</string>
+    <string name="goal_error">Gib ein Ziel von 500 bis 100.000 Schritten ein.</string>
 </resources>

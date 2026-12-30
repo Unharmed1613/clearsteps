@@ -4,10 +4,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -16,8 +22,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearsteps.app.App
 import eu.clearsteps.app.R
+import eu.clearsteps.app.health.Access
+import eu.clearsteps.app.health.rememberStepAccess
 import eu.clearsteps.app.info.InfoScreen
 import eu.clearsteps.app.info.ThisApp
+import eu.clearsteps.app.ui.welcome.WelcomeScreen
+import eu.clearsteps.app.ui.welcome.WelcomeViewModel
 import kotlinx.coroutines.flow.first
 
 object Routes {
@@ -54,7 +64,7 @@ fun AppNavigation(openToday: Boolean = false, onTodayOpened: () -> Unit = {}) {
 @Composable
 private fun AppNavHost(nav: NavHostController, start: String) {
     NavHost(nav, startDestination = start) {
-        composable(Routes.WELCOME) { Placeholder(Routes.WELCOME) }
+        composable(Routes.WELCOME) { WelcomeRoute(onDone = { nav.navigate(Routes.TODAY) { popUpTo(Routes.WELCOME) { inclusive = true } } }) }
         composable(Routes.TODAY) { Placeholder(stringResource(R.string.app_name)) }
         composable(Routes.HISTORY) { Placeholder(Routes.HISTORY) }
         composable(Routes.DAY, listOf(navArgument("epochDay") { type = NavType.LongType })) { Placeholder(Routes.DAY) }
@@ -62,6 +72,21 @@ private fun AppNavHost(nav: NavHostController, start: String) {
         composable(Routes.HELP) { Placeholder(Routes.HELP) }
         composable(Routes.INFO) { InfoScreen(ThisApp, onBack = dropUnlessResumed { nav.popBackStack() }) }
     }
+}
+
+@Composable
+private fun WelcomeRoute(onDone: () -> Unit) {
+    val app = LocalContext.current.applicationContext as App
+    val model = viewModel { WelcomeViewModel(app.settings, app.repository, app.sync) { app.now().toLocalDate() } }
+    val units by model.units.collectAsStateWithLifecycle()
+    var granted by remember { mutableStateOf(app.source.access() == Access.GRANTED) }
+    LifecycleResumeEffect(Unit) {
+        granted = app.source.access() == Access.GRANTED
+        if (granted) model.read()
+        onPauseOrDispose {}
+    }
+    val access = rememberStepAccess { granted = app.source.access() == Access.GRANTED }
+    units?.let { WelcomeScreen(it, granted, access::ask) { body, goal -> model.finish(body, goal, onDone) } }
 }
 
 @Composable
