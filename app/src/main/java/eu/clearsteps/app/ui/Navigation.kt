@@ -1,7 +1,12 @@
 package eu.clearsteps.app.ui
 
 import android.text.format.DateFormat
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,9 +29,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearsteps.app.App
+import eu.clearsteps.app.R
 import eu.clearsteps.app.health.Access
 import eu.clearsteps.app.health.READ_IN_BACKGROUND
 import eu.clearsteps.app.health.openHealthConnect
+import eu.clearsteps.app.health.openHealthPermissions
 import eu.clearsteps.app.health.rememberStepAccess
 import eu.clearsteps.app.info.InfoScreen
 import eu.clearsteps.app.info.ThisApp
@@ -36,6 +43,10 @@ import eu.clearsteps.app.ui.help.HelpScreen
 import eu.clearsteps.app.ui.help.HelpViewModel
 import eu.clearsteps.app.ui.history.HistoryScreen
 import eu.clearsteps.app.ui.history.HistoryViewModel
+import eu.clearsteps.app.ui.settings.Notice
+import eu.clearsteps.app.ui.settings.SettingsActions
+import eu.clearsteps.app.ui.settings.SettingsScreen
+import eu.clearsteps.app.ui.settings.SettingsViewModel
 import eu.clearsteps.app.ui.today.TodayActions
 import eu.clearsteps.app.ui.today.TodayScreen
 import eu.clearsteps.app.ui.today.TodayViewModel
@@ -85,7 +96,7 @@ private fun AppNavHost(nav: NavHostController, start: String) {
         composable(Routes.DAY, listOf(navArgument("epochDay") { type = NavType.LongType })) { entry ->
             DayRoute(nav, LocalDate.ofEpochDay(entry.arguments!!.getLong("epochDay")))
         }
-        composable(Routes.SETTINGS) { Placeholder(Routes.SETTINGS) }
+        composable(Routes.SETTINGS) { SettingsRoute(nav) }
         composable(Routes.HELP) { HelpRoute(nav) }
         composable(Routes.INFO) { InfoScreen(ThisApp, onBack = dropUnlessResumed { nav.popBackStack() }) }
     }
@@ -200,4 +211,66 @@ private fun HelpRoute(nav: NavHostController) {
 }
 
 @Composable
-private fun Placeholder(text: String) = Text(text)
+private fun SettingsRoute(nav: NavHostController) {
+    val context = LocalContext.current
+    val app = context.applicationContext as App
+    val model = viewModel {
+        SettingsViewModel(app.settings, app.repository, app.sync, app.source, app.backup, { app.now().toLocalDate() }) {
+            app.widgets.refresh()
+        }
+    }
+    val state by model.state.collectAsStateWithLifecycle()
+    val notice by model.notice.collectAsStateWithLifecycle()
+    val pending by model.pending.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        model.look()
+        onPauseOrDispose {}
+    }
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
+        it?.let(model::export)
+    }
+    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(model::read) }
+    state?.let {
+        SettingsScreen(
+            it,
+            SettingsActions(
+                onBack = dropUnlessResumed { nav.popBackStack() },
+                onGoal = model::setGoal,
+                onBody = model::setBody,
+                onUnits = model::setUnits,
+                onSave = { save.launch(model.fileName) },
+                // Some file providers do not call a .json file JSON.
+                onRead = { open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) },
+                onDelete = model::delete,
+                onHealthConnect = { openHealthConnect(context) },
+                onPermissions = { openHealthPermissions(context) },
+                onHelp = dropUnlessResumed { nav.navigate(Routes.HELP) },
+            ),
+        )
+    }
+    if (pending != null) {
+        AlertDialog(
+            onDismissRequest = { model.pending.value = null },
+            text = { Text(stringResource(R.string.read_warning)) },
+            confirmButton = { TextButton(onClick = model::import) { Text(stringResource(R.string.replace)) } },
+            dismissButton = {
+                TextButton(onClick = { model.pending.value = null }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
+    notice?.let {
+        val text = when (it) {
+            Notice.SAVED -> R.string.notice_saved
+            Notice.NOT_SAVED -> R.string.notice_not_saved
+            Notice.READ -> R.string.notice_read
+            Notice.TOO_NEW -> R.string.notice_too_new
+            Notice.NOT_A_BACKUP -> R.string.notice_not_a_backup
+            Notice.NOT_READ -> R.string.notice_not_read
+        }
+        AlertDialog(
+            onDismissRequest = { model.notice.value = null },
+            text = { Text(stringResource(text)) },
+            confirmButton = { TextButton(onClick = { model.notice.value = null }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+}

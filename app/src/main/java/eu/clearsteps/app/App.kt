@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import eu.clearsteps.app.core.defaultUnits
+import eu.clearsteps.app.data.Backup
 import eu.clearsteps.app.data.Settings
 import eu.clearsteps.app.data.StepRepository
 import eu.clearsteps.app.data.StepsDb
@@ -42,6 +43,8 @@ class App : Application() {
     }
 
     val sync by lazy { StepSync(source, repository, settings, ::now, after = { widgets.refresh() }) }
+
+    val backup by lazy { Backup(contentResolver, repository, settings, { widgets.refresh() }) { now().toLocalDate() } }
 
     override fun onCreate() {
         super.onCreate()
