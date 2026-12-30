@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="page">#FFF7F9FB</color>
+    <!-- For the preview of the widget, as in ClearScheme.kt. -->
+    <color name="widget_text">#16222C</color>
+    <color name="widget_bar">#2D628C</color>
 </resources>

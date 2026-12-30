@@ -2,6 +2,10 @@ package eu.clearsteps.app
 
 import android.app.Activity
 import android.app.UiModeManager
+import android.appwidget.AppWidgetHost
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.graphics.Color
 import android.health.connect.HealthConnectException
 import android.health.connect.HealthConnectManager
 import android.health.connect.InsertRecordsResponse
@@ -11,16 +15,23 @@ import android.health.connect.datatypes.StepsRecord
 import android.os.Bundle
 import android.os.OutcomeReceiver
 import android.util.Log
+import android.widget.LinearLayout
+import eu.clearsteps.app.widget.StepsWidget
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 /**
  * Test data for the emulator, only in the debug build:
- * `am start -n eu.clearsteps.app.debug/eu.clearsteps.app.SeedActivity --es seed grant|write|big|delete|dark|light`.
+ * `am start -n eu.clearsteps.app.debug/eu.clearsteps.app.SeedActivity --es seed grant|write|big|delete|dark|light|widget|widget-off`.
  * `grant` once, then `write`.
  */
 class SeedActivity : Activity() {
+    private companion object {
+        const val HOST = 1
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val manager = getSystemService(HealthConnectManager::class.java)
@@ -39,6 +50,13 @@ class SeedActivity : Activity() {
                 getSystemService(UiModeManager::class.java).setApplicationNightMode(night)
                 done("night mode set")
             }
+            // The real widget in two sizes, without a place on the home screen. Once before:
+            // `adb shell appwidget grantbind --package eu.clearsteps.app.debug`.
+            "widget" -> showWidgets()
+            "widget-off" -> {
+                AppWidgetHost(this, HOST).deleteHost()
+                done("widgets removed")
+            }
             else -> done("say --es seed grant, write or delete")
         }
     }
@@ -50,6 +68,31 @@ class SeedActivity : Activity() {
         val offset = ZoneId.systemDefault().rules.getOffset(start)
         return StepsRecord.Builder(Metadata.Builder().build(), start, start.plusSeconds(1800), steps)
             .setStartZoneOffset(offset).setEndZoneOffset(offset).build()
+    }
+
+    private fun showWidgets() {
+        val host = AppWidgetHost(this, HOST)
+        host.deleteHost()
+        val manager = AppWidgetManager.getInstance(this)
+        val provider = ComponentName(this, StepsWidget::class.java)
+        val info = manager.installedProviders.first { it.provider == provider }
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.GRAY)
+            setPadding(24, 120, 24, 24)
+        }
+        val density = resources.displayMetrics.density
+        for ((width, height) in listOf(170 to 180, 360 to 180)) {
+            val id = host.allocateAppWidgetId()
+            if (!manager.bindAppWidgetIdIfAllowed(id, provider)) return done("run appwidget grantbind first")
+            val view = host.createView(this, id, info)
+            val params = LinearLayout.LayoutParams((width * density).toInt(), (height * density).toInt())
+            params.bottomMargin = 32
+            column.addView(view, params)
+        }
+        host.startListening()
+        setContentView(column)
+        (application as App).scope.launch { (application as App).widgets.refresh() }
     }
 
     /** 60 invented days up to now; five days ago without data, yesterday silent from 10 to 18. */

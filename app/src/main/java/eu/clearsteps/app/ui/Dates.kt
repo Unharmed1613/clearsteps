@@ -24,3 +24,9 @@ fun hourText(hour: Int, locale: Locale, is24Hour: Boolean): String {
     val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm")
     return DateTimeFormatter.ofPattern(pattern, locale).format(LocalTime.of(hour % 24, 0))
 }
+
+/** "14:05" or "2:05 PM". */
+fun hourMinute(time: LocalTime, locale: Locale, is24Hour: Boolean): String {
+    val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm")
+    return DateTimeFormatter.ofPattern(pattern, locale).format(time)
+}

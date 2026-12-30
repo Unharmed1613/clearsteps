@@ -11,11 +11,16 @@ import eu.clearsteps.app.data.replaceDamagedSettings
 import eu.clearsteps.app.health.HealthConnectSource
 import eu.clearsteps.app.health.StepSource
 import eu.clearsteps.app.health.StepSync
+import eu.clearsteps.app.widget.AndroidWidgetHost
+import eu.clearsteps.app.widget.WidgetJob
+import eu.clearsteps.app.widget.Widgets
+import eu.clearsteps.app.widget.planNewDay
 import java.time.ZonedDateTime
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 private val Context.settingsStore by preferencesDataStore("settings", corruptionHandler = replaceDamagedSettings)
 
@@ -29,7 +34,20 @@ class App : Application() {
 
     val source: StepSource by lazy { HealthConnectSource(this) }
 
-    val sync by lazy { StepSync(source, repository, settings, ::now) }
+    val widgets: Widgets by lazy {
+        Widgets(
+            repository, settings, source, AndroidWidgetHost(this),
+            job = { WidgetJob.plan(this, it) }, newDay = { planNewDay(this, it) }, clock = ::now,
+        )
+    }
+
+    val sync by lazy { StepSync(source, repository, settings, ::now, after = { widgets.refresh() }) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Plans the job anew, which a restart of the phone has forgotten.
+        scope.launch { widgets.refresh() }
+    }
 
     // Read anew each time, so that a new time zone counts at once.
     fun now(): ZonedDateTime = ZonedDateTime.now()

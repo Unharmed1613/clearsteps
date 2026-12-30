@@ -86,4 +86,8 @@
     <string name="gap_today">Heute von %1$s bis %2$s</string>
     <string name="gap_yesterday">Gestern von %1$s bis %2$s</string>
     <string name="gap_day">%1$s von %2$s bis %3$s</string>
+    <string name="widget_as_of">Stand %1$s</string>
+    <string name="widget_description">Die Schritte von heute und die letzten sieben Tage</string>
+    <string name="widget_preview_number">6.240</string>
+    <string name="widget_preview_label">Schritte</string>
 </resources>

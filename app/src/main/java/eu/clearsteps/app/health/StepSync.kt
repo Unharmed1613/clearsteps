@@ -21,15 +21,17 @@ class StepSync(
     private val repository: StepRepository,
     private val settings: Settings,
     private val clock: () -> ZonedDateTime,
+    /** Runs after every attempt, so that what is outside of the screens follows. */
+    private val after: suspend () -> Unit = {},
 ) {
     private val mutex = Mutex()
 
-    suspend fun sync(): SyncResult = mutex.withLock { read() }
+    suspend fun sync(): SyncResult = mutex.withLock { read().also { after() } }
 
     suspend fun deleteAndReadAgain(): SyncResult = mutex.withLock {
         repository.deleteHistory()
         settings.setLastSync(null)
-        read()
+        read().also { after() }
     }
 
     private suspend fun read(): SyncResult {

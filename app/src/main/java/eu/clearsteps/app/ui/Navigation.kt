@@ -110,7 +110,7 @@ private fun WelcomeRoute(onDone: () -> Unit) {
 private fun TodayRoute(nav: NavHostController) {
     val app = LocalContext.current.applicationContext as App
     val model = viewModel {
-        TodayViewModel(app.sync, app.repository, app.settings, app.source, app::now) { false }
+        TodayViewModel(app.sync, app.repository, app.settings, app.source, app::now, app.widgets::hasWidget)
     }
     val state by model.state.collectAsStateWithLifecycle()
     val owner = LocalLifecycleOwner.current
