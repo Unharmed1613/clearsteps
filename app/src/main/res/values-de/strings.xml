@@ -3,4 +3,27 @@
     <string name="rationale_steps">clearsteps liest aus Health Connect nur deine Schritte, um den heutigen Tag, deinen Verlauf und deinen üblichen Tag zu zeigen. Liegt ein Widget, kann es auch im Hintergrund lesen, damit das Widget aktuell bleibt.</string>
     <string name="rationale_stays">Deine Schritte bleiben auf deinem Handy. Die App hat keinen Internetzugriff.</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="approx_km">ca. %1$s km</string>
+    <string name="approx_mi">ca. %1$s mi</string>
+    <string name="approx_min">ca. %1$s min</string>
+    <string name="approx_h_min">ca. %1$s h %2$s min</string>
+    <string name="approx_kcal">ca. %1$s kcal</string>
+    <string name="usual_not_yet">Nach 7 Tagen siehst du hier deinen üblichen Tag.</string>
+    <string name="usual_hardly_any">Um diese Zeit hast du meist noch kaum Schritte.</string>
+    <string name="usual_weekday">%1$s hast du um diese Zeit meist rund %2$s.</string>
+    <string name="usual_all_days">Um diese Zeit hast du meist rund %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>Montags</item>
+        <item>Dienstags</item>
+        <item>Mittwochs</item>
+        <item>Donnerstags</item>
+        <item>Freitags</item>
+        <item>Samstags</item>
+        <item>Sonntags</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s Schritt</item>
+        <item quantity="other">%1$s Schritte</item>
+    </plurals>
+    <string name="back">Zurück</string>
 </resources>

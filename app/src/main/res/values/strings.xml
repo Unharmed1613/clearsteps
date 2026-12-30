@@ -4,4 +4,27 @@
     <string name="rationale_steps">clearsteps reads only your step count from Health Connect, to show today, your history and your usual day. If you place a widget, it can also read in the background to keep the widget current.</string>
     <string name="rationale_stays">Your steps stay on your phone. The app has no internet access.</string>
     <string name="privacy_policy">Privacy policy</string>
+    <string name="approx_km">approx. %1$s km</string>
+    <string name="approx_mi">approx. %1$s mi</string>
+    <string name="approx_min">approx. %1$s min</string>
+    <string name="approx_h_min">approx. %1$s h %2$s min</string>
+    <string name="approx_kcal">approx. %1$s kcal</string>
+    <string name="usual_not_yet">After 7 days you will see your usual day here.</string>
+    <string name="usual_hardly_any">You usually have hardly any steps by now.</string>
+    <string name="usual_weekday">On %1$s you usually have about %2$s by now.</string>
+    <string name="usual_all_days">You usually have about %1$s by now.</string>
+    <string-array name="on_weekdays">
+        <item>Mondays</item>
+        <item>Tuesdays</item>
+        <item>Wednesdays</item>
+        <item>Thursdays</item>
+        <item>Fridays</item>
+        <item>Saturdays</item>
+        <item>Sundays</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s step</item>
+        <item quantity="other">%1$s steps</item>
+    </plurals>
+    <string name="back">Back</string>
 </resources>

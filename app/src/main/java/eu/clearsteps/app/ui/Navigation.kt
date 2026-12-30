@@ -1,0 +1,68 @@
+package eu.clearsteps.app.ui
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import eu.clearsteps.app.App
+import eu.clearsteps.app.R
+import eu.clearsteps.app.info.InfoScreen
+import eu.clearsteps.app.info.ThisApp
+import kotlinx.coroutines.flow.first
+
+object Routes {
+    const val WELCOME = "welcome"
+    const val TODAY = "today"
+    const val HISTORY = "history"
+    const val DAY = "day/{epochDay}"
+    const val SETTINGS = "settings"
+    const val HELP = "help"
+    const val INFO = "info"
+
+    fun day(epochDay: Long) = "day/$epochDay"
+}
+
+/** [openToday] is set when the widget was tapped while the app showed another screen. */
+@Composable
+fun AppNavigation(openToday: Boolean = false, onTodayOpened: () -> Unit = {}) {
+    val app = LocalContext.current.applicationContext as App
+    // Read once: finishing the first steps navigates by itself.
+    val start by produceState<String?>(null) {
+        value = if (app.settings.setUp.first()) Routes.TODAY else Routes.WELCOME
+    }
+    val nav = rememberNavController()
+    val from = start ?: return
+    AppNavHost(nav, from)
+    LaunchedEffect(openToday) {
+        if (openToday) {
+            nav.popBackStack(Routes.TODAY, inclusive = false)
+            onTodayOpened()
+        }
+    }
+}
+
+@Composable
+private fun AppNavHost(nav: NavHostController, start: String) {
+    NavHost(nav, startDestination = start) {
+        composable(Routes.WELCOME) { Placeholder(Routes.WELCOME) }
+        composable(Routes.TODAY) { Placeholder(stringResource(R.string.app_name)) }
+        composable(Routes.HISTORY) { Placeholder(Routes.HISTORY) }
+        composable(Routes.DAY, listOf(navArgument("epochDay") { type = NavType.LongType })) { Placeholder(Routes.DAY) }
+        composable(Routes.SETTINGS) { Placeholder(Routes.SETTINGS) }
+        composable(Routes.HELP) { Placeholder(Routes.HELP) }
+        composable(Routes.INFO) { InfoScreen(ThisApp, onBack = dropUnlessResumed { nav.popBackStack() }) }
+    }
+}
+
+@Composable
+private fun Placeholder(text: String) = Text(text)
