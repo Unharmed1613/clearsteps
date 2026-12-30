@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Test build only: writes invented steps into Health Connect. -->
+    <uses-permission android:name="android.permission.health.WRITE_STEPS" />
+
+    <application>
+        <activity
+            android:name=".SeedActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

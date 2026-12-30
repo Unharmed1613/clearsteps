@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">clearsteps</string>
+    <string name="rationale_title">Why clearsteps reads your steps</string>
+    <string name="rationale_steps">clearsteps reads only your step count from Health Connect, to show today, your history and your usual day. If you place a widget, it can also read in the background to keep the widget current.</string>
+    <string name="rationale_stays">Your steps stay on your phone. The app has no internet access.</string>
+    <string name="privacy_policy">Privacy policy</string>
 </resources>

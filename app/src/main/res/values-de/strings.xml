@@ -1,2 +1,6 @@
 <resources>
+    <string name="rationale_title">Warum clearsteps deine Schritte liest</string>
+    <string name="rationale_steps">clearsteps liest aus Health Connect nur deine Schritte, um den heutigen Tag, deinen Verlauf und deinen üblichen Tag zu zeigen. Liegt ein Widget, kann es auch im Hintergrund lesen, damit das Widget aktuell bleibt.</string>
+    <string name="rationale_stays">Deine Schritte bleiben auf deinem Handy. Die App hat keinen Internetzugriff.</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
 </resources>
