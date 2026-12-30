@@ -1,6 +1,7 @@
 package eu.clearsteps.app
 
 import android.app.Activity
+import android.app.UiModeManager
 import android.health.connect.HealthConnectException
 import android.health.connect.HealthConnectManager
 import android.health.connect.InsertRecordsResponse
@@ -16,7 +17,7 @@ import kotlin.random.Random
 
 /**
  * Test data for the emulator, only in the debug build:
- * `am start -n eu.clearsteps.app.debug/eu.clearsteps.app.SeedActivity --es seed grant|write|delete`.
+ * `am start -n eu.clearsteps.app.debug/eu.clearsteps.app.SeedActivity --es seed grant|write|big|delete|dark|light`.
  * `grant` once, then `write`.
  */
 class SeedActivity : Activity() {
@@ -30,12 +31,26 @@ class SeedActivity : Activity() {
             "grant" -> requestPermissions(
                 arrayOf("android.permission.health.READ_STEPS", "android.permission.health.WRITE_STEPS"), 1,
             )
+            // A six-digit day, to see that the layout holds.
+            "big" -> write(manager, listOf(listOf(record(Instant.now().minusSeconds(3600), 123_456))))
+            // Night mode of this app only, so that others on the same emulator are not disturbed.
+            "dark", "light" -> {
+                val night = if (intent.getStringExtra("seed") == "dark") UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_AUTO
+                getSystemService(UiModeManager::class.java).setApplicationNightMode(night)
+                done("night mode set")
+            }
             else -> done("say --es seed grant, write or delete")
         }
     }
 
     override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) =
         done("answered")
+
+    private fun record(start: Instant, steps: Long): StepsRecord {
+        val offset = ZoneId.systemDefault().rules.getOffset(start)
+        return StepsRecord.Builder(Metadata.Builder().build(), start, start.plusSeconds(1800), steps)
+            .setStartZoneOffset(offset).setEndZoneOffset(offset).build()
+    }
 
     /** 60 invented days up to now; five days ago without data, yesterday silent from 10 to 18. */
     private fun records(): List<StepsRecord> {

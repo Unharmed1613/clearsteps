@@ -49,4 +49,27 @@
     <string name="weight_error_kg">Gib ein Gewicht von 25 bis 300 kg ein.</string>
     <string name="weight_error_lb">Gib ein Gewicht von 56 bis 661 lb ein.</string>
     <string name="goal_error">Gib ein Ziel von 500 bis 100.000 Schritten ein.</string>
+    <string name="history">Verlauf</string>
+    <string name="settings">Einstellungen</string>
+    <string name="help">Hilfe</string>
+    <string name="allow">Erlauben</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="no_data_today">Heute noch keine Daten</string>
+    <string name="last_seven_days">Letzte 7 Tage</string>
+    <string name="card_no_access">clearsteps darf deine Schritte nicht lesen. Dein Verlauf bleibt.</string>
+    <string name="card_old_android">Diese Android-Version zählt Schritte noch nicht selbst. Installiere das ausstehende Systemupdate.</string>
+    <string name="card_widget">Damit das Widget aktuell bleibt, muss clearsteps deine Schritte im Hintergrund lesen.</string>
+    <string name="card_gap">Es scheinen Schritte zu fehlen.</string>
+    <string name="card_gap_action">Warum?</string>
+    <string name="day_line">Verlauf des Tages: %1$s.</string>
+    <string name="day_line_usual">Verlauf des Tages: %1$s. Ein üblicher Tag endet bei rund %2$s.</string>
+    <string name="day_line_empty">Verlauf des Tages: keine Daten.</string>
+    <string name="day_without_data">%1$s, keine Daten</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, Ziel erreicht</string>
+    <string name="day_missed">%1$s, Ziel nicht erreicht</string>
+    <plurals name="steps_unit">
+        <item quantity="one">Schritt</item>
+        <item quantity="other">Schritte</item>
+    </plurals>
 </resources>
