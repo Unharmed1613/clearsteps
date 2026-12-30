@@ -1,5 +1,6 @@
 package eu.clearsteps.app.ui
 
+import android.text.format.DateFormat
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,14 +26,22 @@ import androidx.navigation.navArgument
 import eu.clearsteps.app.App
 import eu.clearsteps.app.health.Access
 import eu.clearsteps.app.health.READ_IN_BACKGROUND
+import eu.clearsteps.app.health.openHealthConnect
 import eu.clearsteps.app.health.rememberStepAccess
 import eu.clearsteps.app.info.InfoScreen
 import eu.clearsteps.app.info.ThisApp
+import eu.clearsteps.app.ui.day.DayScreen
+import eu.clearsteps.app.ui.day.DayViewModel
+import eu.clearsteps.app.ui.help.HelpScreen
+import eu.clearsteps.app.ui.help.HelpViewModel
+import eu.clearsteps.app.ui.history.HistoryScreen
+import eu.clearsteps.app.ui.history.HistoryViewModel
 import eu.clearsteps.app.ui.today.TodayActions
 import eu.clearsteps.app.ui.today.TodayScreen
 import eu.clearsteps.app.ui.today.TodayViewModel
 import eu.clearsteps.app.ui.welcome.WelcomeScreen
 import eu.clearsteps.app.ui.welcome.WelcomeViewModel
+import java.time.LocalDate
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -72,10 +81,12 @@ private fun AppNavHost(nav: NavHostController, start: String) {
     NavHost(nav, startDestination = start) {
         composable(Routes.WELCOME) { WelcomeRoute(onDone = { nav.navigate(Routes.TODAY) { popUpTo(Routes.WELCOME) { inclusive = true } } }) }
         composable(Routes.TODAY) { TodayRoute(nav) }
-        composable(Routes.HISTORY) { Placeholder(Routes.HISTORY) }
-        composable(Routes.DAY, listOf(navArgument("epochDay") { type = NavType.LongType })) { Placeholder(Routes.DAY) }
+        composable(Routes.HISTORY) { HistoryRoute(nav) }
+        composable(Routes.DAY, listOf(navArgument("epochDay") { type = NavType.LongType })) { entry ->
+            DayRoute(nav, LocalDate.ofEpochDay(entry.arguments!!.getLong("epochDay")))
+        }
         composable(Routes.SETTINGS) { Placeholder(Routes.SETTINGS) }
-        composable(Routes.HELP) { Placeholder(Routes.HELP) }
+        composable(Routes.HELP) { HelpRoute(nav) }
         composable(Routes.INFO) { InfoScreen(ThisApp, onBack = dropUnlessResumed { nav.popBackStack() }) }
     }
 }
@@ -131,6 +142,59 @@ private fun TodayRoute(nav: NavHostController) {
                 onAllowBackground = background::ask,
                 onNotNow = model::notNow,
             ),
+        )
+    }
+}
+
+@Composable
+private fun HistoryRoute(nav: NavHostController) {
+    val context = LocalContext.current
+    val app = context.applicationContext as App
+    val model = viewModel { HistoryViewModel(app.repository) { app.now().toLocalDate() } }
+    val state by model.state.collectAsStateWithLifecycle()
+    state?.let {
+        HistoryScreen(
+            it,
+            remember { deviceWeekStart(context) },
+            onDay = { day -> nav.navigate(Routes.day(day.toEpochDay())) { launchSingleTop = true } },
+            onMonth = model::show,
+            onBack = dropUnlessResumed { nav.popBackStack() },
+        )
+    }
+}
+
+@Composable
+private fun DayRoute(nav: NavHostController, day: LocalDate) {
+    val app = LocalContext.current.applicationContext as App
+    val model = viewModel { DayViewModel(day, app.repository, app.settings, app::now) }
+    val state by model.state.collectAsStateWithLifecycle()
+    state?.let {
+        DayScreen(
+            it,
+            onHelp = dropUnlessResumed { nav.navigate(Routes.HELP) },
+            onBack = dropUnlessResumed { nav.popBackStack() },
+        )
+    }
+}
+
+@Composable
+private fun HelpRoute(nav: NavHostController) {
+    val context = LocalContext.current
+    val app = context.applicationContext as App
+    val model = viewModel { HelpViewModel(app.repository, app.source, app::now) }
+    val state by model.state.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        model.look()
+        onPauseOrDispose {}
+    }
+    val access = rememberStepAccess { model.look() }
+    state?.let {
+        HelpScreen(
+            it,
+            DateFormat.is24HourFormat(context),
+            onAllow = access::ask,
+            onHealthConnect = { openHealthConnect(context) },
+            onBack = dropUnlessResumed { nav.popBackStack() },
         )
     }
 }

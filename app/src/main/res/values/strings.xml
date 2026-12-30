@@ -73,4 +73,18 @@
         <item quantity="one">step</item>
         <item quantity="other">steps</item>
     </plurals>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="no_data_day">No data for this day</string>
+    <string name="missing_steps">Missing steps?</string>
+    <string name="help_gaps">Gaps in the last 7 days</string>
+    <string name="help_no_gaps">No gaps found.</string>
+    <string name="help_causes">Possible causes</string>
+    <string name="help_phone">The phone was not with you, switched off or out of battery.</string>
+    <string name="help_update">Your Android version may not count steps by itself yet. Install the pending system update.</string>
+    <string name="help_watch">The app of your watch or band may not write to Health Connect. Check its settings.</string>
+    <string name="open_health_connect">Open Health Connect</string>
+    <string name="gap_today">Today from %1$s to %2$s</string>
+    <string name="gap_yesterday">Yesterday from %1$s to %2$s</string>
+    <string name="gap_day">%1$s from %2$s to %3$s</string>
 </resources>

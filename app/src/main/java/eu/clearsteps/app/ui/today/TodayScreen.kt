@@ -1,9 +1,6 @@
 package eu.clearsteps.app.ui.today
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,8 +17,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import eu.clearsteps.app.R
-import eu.clearsteps.app.core.walkingMinutes
 import eu.clearsteps.app.ui.DayLine
+import eu.clearsteps.app.ui.Estimates
 import eu.clearsteps.app.ui.HintCard
 import eu.clearsteps.app.ui.IconAction
 import eu.clearsteps.app.ui.Page
@@ -85,23 +82,9 @@ fun TodayScreen(state: TodayState, actions: TodayActions) {
             )
         }
         DayLine(state.steps, state.usual, state.time)
-        state.steps.total?.let { Estimates(it, state, wording) }
+        state.steps.total?.let { Estimates(it, state.body, state.units) }
         SectionHeading(stringResource(R.string.last_seven_days))
         WeekBars(state.week, state.goals, state.today, actions.onDay)
-    }
-}
-
-/** Distance, walking time and calories; what cannot be estimated is left out. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun Estimates(steps: Int, state: TodayState, wording: Wording) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-        val texts = listOfNotNull(
-            state.body.distanceMeters(steps)?.let { wording.distanceText(it, state.units) },
-            wording.minutesText(walkingMinutes(steps)),
-            state.body.kilocalories(steps)?.let(wording::kilocaloriesText),
-        )
-        for (text in texts) Text(text, Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.titleSmall)
     }
 }
 
