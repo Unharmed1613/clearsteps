@@ -125,4 +125,6 @@
     <string name="notice_too_new">This file is from a newer version of clearsteps. Update the app first.</string>
     <string name="notice_not_a_backup">This is not a clearsteps backup file.</string>
     <string name="notice_not_read">The file could not be read.</string>
+    <string name="delete_warning_no_access">The history in clearsteps will be deleted. clearsteps may not read steps at the moment, so nothing is read back.</string>
+    <string name="notice_deleted_not_read">The history was deleted. Nothing could be read from Health Connect.</string>
 </resources>

@@ -94,6 +94,14 @@ class HealthConnectSourceTest {
         assertEquals(mapOf(23 to 444), days.single().hours)
     }
 
+    /** A day recorded in New York, on which the clock went back at home, keeps its hours. */
+    @Test fun dayOfAnotherZoneKeepsItsHoursOnAClockChange() = runBlocking {
+        val change = LocalDate.of(2026, 10, 25)
+        write(change.atTime(9, 5), ZoneOffset.ofHours(-4), 1000)
+        write(change.atTime(10, 5), ZoneOffset.ofHours(-4), 1000)
+        assertEquals(mapOf(9 to 1000, 10 to 1000), source.hours(change, change).single().hours)
+    }
+
     @Test fun dayWithClockChangeKeepsItsTotal() = runBlocking {
         val change = LocalDate.of(2026, 10, 25)
         // 02:30 exists twice that night in Berlin.

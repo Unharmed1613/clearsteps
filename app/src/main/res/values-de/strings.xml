@@ -124,4 +124,6 @@
     <string name="notice_too_new">Diese Datei stammt aus einer neueren Version von clearsteps. Aktualisiere zuerst die App.</string>
     <string name="notice_not_a_backup">Das ist keine Sicherungsdatei von clearsteps.</string>
     <string name="notice_not_read">Die Datei konnte nicht gelesen werden.</string>
+    <string name="delete_warning_no_access">Der Verlauf in clearsteps wird gelöscht. clearsteps darf gerade keine Schritte lesen, deshalb kommt nichts zurück.</string>
+    <string name="notice_deleted_not_read">Der Verlauf wurde gelöscht. Aus Health Connect konnte nichts gelesen werden.</string>
 </resources>

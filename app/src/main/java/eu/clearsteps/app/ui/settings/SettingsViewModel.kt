@@ -14,6 +14,7 @@ import eu.clearsteps.app.data.StepRepository
 import eu.clearsteps.app.health.Access
 import eu.clearsteps.app.health.StepSource
 import eu.clearsteps.app.health.StepSync
+import eu.clearsteps.app.health.SyncResult
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,7 +33,7 @@ data class SettingsState(
     val revision: Int,
 )
 
-enum class Notice { SAVED, NOT_SAVED, READ, TOO_NEW, NOT_A_BACKUP, NOT_READ }
+enum class Notice { SAVED, NOT_SAVED, READ, TOO_NEW, NOT_A_BACKUP, NOT_READ, DELETED_NOT_READ }
 
 class SettingsViewModel(
     private val settings: Settings,
@@ -75,7 +76,9 @@ class SettingsViewModel(
     fun setGoal(steps: Int?) = change { repository.setGoal(today(), steps) }
     fun setBody(body: Body) = change { settings.setBody(body) }
     fun setUnits(units: Units) = change { settings.setUnits(units) }
-    fun delete() = change { sync.deleteAndReadAgain() }
+    fun delete() = change {
+        if (sync.deleteAndReadAgain() != SyncResult.DONE) notice.value = Notice.DELETED_NOT_READ
+    }
 
     val fileName: String get() = backup.fileName()
 

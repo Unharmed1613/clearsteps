@@ -33,15 +33,16 @@ class Widgets(
         val background = source.backgroundAccess() == Access.GRANTED
         job(ids.isNotEmpty() && background)
         val now = clock()
-        // With the job the day takes care of itself.
+        // Also with the job: the system may hold it back over midnight.
         newDay(
-            if (ids.isEmpty() || background) null
+            if (ids.isEmpty()) null
             else now.toLocalDate().plusDays(1).atStartOfDay(now.zone).toInstant(),
         )
         if (ids.isEmpty()) return
         val lastSync = settings.lastSync.first()
         val days = repository.days(now.toLocalDate().minusDays(45), now.toLocalDate()).first()
-        val content = widgetContent(now, days, repository.goals.first(), lastSync, background)
+        val reads = background && source.access() == Access.GRANTED
+        val content = widgetContent(now, days, repository.goals.first(), lastSync, reads)
         for (id in ids) host.show(id, content)
     }
 }

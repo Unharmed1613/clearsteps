@@ -266,6 +266,7 @@ private fun SettingsRoute(nav: NavHostController) {
             Notice.TOO_NEW -> R.string.notice_too_new
             Notice.NOT_A_BACKUP -> R.string.notice_not_a_backup
             Notice.NOT_READ -> R.string.notice_not_read
+            Notice.DELETED_NOT_READ -> R.string.notice_deleted_not_read
         }
         AlertDialog(
             onDismissRequest = { model.notice.value = null },

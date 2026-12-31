@@ -91,7 +91,8 @@ fun SettingsScreen(state: SettingsState, actions: SettingsActions) {
         Ask.SAVE -> Question(R.string.save_warning, R.string.save, ::close, actions.onSave)
         Ask.READ -> Question(R.string.read_warning, R.string.choose_file, ::close, actions.onRead)
         Ask.DELETE -> Question(
-            R.string.delete_warning, R.string.delete, ::close, actions.onDelete,
+            if (state.access) R.string.delete_warning else R.string.delete_warning_no_access,
+            R.string.delete, ::close, actions.onDelete,
             extra = R.string.open_health_connect, onExtra = actions.onHealthConnect,
         )
     }

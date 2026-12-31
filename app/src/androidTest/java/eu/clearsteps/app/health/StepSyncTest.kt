@@ -3,11 +3,15 @@ package eu.clearsteps.app.health
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearsteps.app.Fixture
 import eu.clearsteps.app.core.DatedGoal
+import eu.clearsteps.app.core.DaySteps
 import eu.clearsteps.app.testDay
 import eu.clearsteps.app.testToday
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -36,7 +40,8 @@ class StepSyncTest {
     @Test fun longPauseIsCaughtUp() = runBlocking {
         f.settings.setLastSync(f.now.minusDays(40).toInstant())
         f.sync.sync()
-        assertEquals(testToday.minusDays(40)..testToday, f.source.asked.single())
+        // A week before the last read: what was late then may have arrived since.
+        assertEquals(testToday.minusDays(47)..testToday, f.source.asked.single())
     }
 
     @Test fun lateWatchStepsFillOldHours() = runBlocking {
@@ -79,6 +84,19 @@ class StepSyncTest {
         f.now = f.now.plusHours(1)
         assertEquals(SyncResult.FAILED, f.sync.sync())
         assertEquals(last, f.settings.lastSync.first())
+    }
+
+    @Test fun deletingIsFinishedWhenTheScreenIsLeft() = runBlocking {
+        f.repository.put(listOf(testDay(40, 9 to 100)))
+        f.source.gate = CompletableDeferred()
+        val running = launch { f.sync.sync() }
+        f.source.reading.await()
+        val delete = launch(start = CoroutineStart.UNDISPATCHED) { f.sync.deleteAndReadAgain() }
+        delete.cancel()
+        f.source.gate!!.complete(Unit)
+        running.join()
+        delete.join()
+        assertEquals(emptyList<DaySteps>(), stored())
     }
 
     @Test fun deletingReadsThirtyDaysAgain() = runBlocking {

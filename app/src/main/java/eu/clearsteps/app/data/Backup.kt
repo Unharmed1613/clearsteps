@@ -2,6 +2,7 @@ package eu.clearsteps.app.data
 
 import android.content.ContentResolver
 import android.net.Uri
+import eu.clearsteps.app.health.StepSync
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -19,6 +20,7 @@ class Backup(
     private val resolver: ContentResolver,
     private val repository: StepRepository,
     private val settings: Settings,
+    private val sync: StepSync,
     private val after: suspend () -> Unit,
     private val today: () -> LocalDate,
 ) {
@@ -49,11 +51,13 @@ class Backup(
 
     /** Puts a [file] from [read] in the place of the history, the goals and the body data. */
     suspend fun import(file: ExportFile) = withContext(NonCancellable) {
-        settings.setBody(file.body())
-        settings.setUnits(file.units())
-        repository.replaceAll(file.daySteps(), file.goals())
-        // The next read brings what Health Connect has of the last 30 days on top.
-        settings.setLastSync(null)
+        sync.exclusively {
+            settings.setBody(file.body())
+            settings.setUnits(file.units())
+            repository.replaceAll(file.daySteps(), file.goals())
+            // The next read brings what Health Connect has of the last 30 days on top.
+            settings.setLastSync(null)
+        }
         after()
     }
 

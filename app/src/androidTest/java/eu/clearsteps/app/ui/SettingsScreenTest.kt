@@ -19,6 +19,8 @@ import eu.clearsteps.app.core.Body
 import eu.clearsteps.app.core.DatedGoal
 import eu.clearsteps.app.core.Units
 import eu.clearsteps.app.data.Backup
+import eu.clearsteps.app.health.Access
+import eu.clearsteps.app.ui.settings.Notice
 import eu.clearsteps.app.testToday
 import eu.clearsteps.app.ui.settings.SettingsActions
 import eu.clearsteps.app.ui.settings.SettingsScreen
@@ -39,6 +41,7 @@ class SettingsScreenTest {
     private var bodyChanges = 0
     private var goal: Int? = 7000
     private var deleted = false
+    private var access = true
     private var units by mutableStateOf(Units.METRIC)
 
     /** A dialog has a window of its own and so speaks the language of the device. */
@@ -46,7 +49,7 @@ class SettingsScreenTest {
 
     private fun show() = rule.setEnglishContent {
         SettingsScreen(
-            SettingsState(goal = goal, body = body, units = units, access = true, background = false, revision = 0),
+            SettingsState(goal = goal, body = body, units = units, access = access, background = false, revision = 0),
             SettingsActions(
                 onGoal = { goal = it },
                 onBody = { body = it; bodyChanges++ },
@@ -92,6 +95,23 @@ class SettingsScreenTest {
         assertEquals(true, deleted)
     }
 
+    @Test fun deletingWithoutAccessSaysThatNothingComesBack() {
+        access = false
+        show()
+        rule.onNodeWithText("Delete history").performScrollTo().performClick()
+        rule.onNodeWithText(dialogText(R.string.delete_warning_no_access)).assertExists()
+    }
+
+    @Test fun deletingSaysWhenNothingCouldBeReadBack() {
+        val f = Fixture()
+        f.source.granted = Access.DENIED
+        val backup = Backup(f.context.contentResolver, f.repository, f.settings, f.sync, {}, { testToday })
+        val model = SettingsViewModel(f.settings, f.repository, f.sync, f.source, backup, { testToday }) {}
+        rule.runOnUiThread { model.delete() }
+        rule.waitUntil(5_000) { model.notice.value == Notice.DELETED_NOT_READ }
+        f.close()
+    }
+
     @Test fun savingWarnsThatTheFileIsOpen() {
         show()
         rule.onNodeWithText("Save backup file").performScrollTo().performClick()
@@ -102,7 +122,7 @@ class SettingsScreenTest {
         val f = Fixture()
         f.repository.setGoal(testToday.minusDays(5), 7000)
         var refreshed = false
-        val backup = Backup(f.context.contentResolver, f.repository, f.settings, {}, { testToday })
+        val backup = Backup(f.context.contentResolver, f.repository, f.settings, f.sync, {}, { testToday })
         val model = SettingsViewModel(f.settings, f.repository, f.sync, f.source, backup, { testToday }) { refreshed = true }
         rule.runOnUiThread { model.setGoal(9000) }
         rule.waitUntil(5_000) { refreshed }

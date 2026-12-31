@@ -50,12 +50,21 @@ class WidgetsTest {
         assertEquals(f.now.toLocalDate().plusDays(1).atStartOfDay(f.now.zone).toInstant().toEpochMilli(), alarm)
     }
 
+    @Test fun withoutAccessTheStateNamesItsTime() = runBlocking {
+        f.source.background = Access.GRANTED
+        f.source.granted = Access.DENIED
+        f.settings.setLastSync(f.now.minusMinutes(5).toInstant())
+        widgets.refresh()
+        assertEquals(f.now.minusMinutes(5).toInstant(), shown!!.asOf!!.toInstant())
+    }
+
     @Test fun withBackgroundAccessTheJobRuns() = runBlocking {
         f.source.background = Access.GRANTED
         f.repository.put(listOf(testDay(0, 9 to 1234)))
         widgets.refresh()
         assertEquals(true, job)
-        assertNull(alarm)
+        // The job may be held back over midnight, so the widget still learns of the new day.
+        assertEquals(f.now.toLocalDate().plusDays(1).atStartOfDay(f.now.zone).toInstant().toEpochMilli(), alarm)
         assertEquals(1234, shown!!.steps)
     }
 }

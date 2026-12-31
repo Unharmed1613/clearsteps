@@ -75,18 +75,21 @@ class HealthConnectSource(private val context: Context) : StepSource {
             start = end
         }
         // Asked by local time, Health Connect drops steps of the hour that runs twice when the
-        // clock goes back. Such a day is read again by points in time, in the zone of the phone.
+        // clock goes back. Such a day is read again by points in time, in the zone of the phone,
+        // unless it was recorded elsewhere: then it would be counted a second time at other hours.
         generateSequence(from) { it.plusDays(1) }
             .takeWhile { it <= toInclusive }
             .filter { Duration.between(it.atStartOfDay(zone), it.plusDays(1).atStartOfDay(zone)).toHours() > 24 }
             .forEach { day ->
                 val again = byPointsInTime(day, zone)
-                if (again.isNotEmpty()) hours[day] = again
+                if (again != null) hours[day] = again
             }
         return hours.map { (day, byHour) -> DaySteps(day, byHour) }
     }
 
-    private suspend fun byPointsInTime(day: LocalDate, zone: ZoneId): MutableMap<Int, Int> {
+    /** Null when the day has no steps, or some that were recorded at an offset [zone] does not have that day. */
+    private suspend fun byPointsInTime(day: LocalDate, zone: ZoneId): MutableMap<Int, Int>? {
+        val own = setOf(day.atStartOfDay(zone).offset, day.plusDays(1).atStartOfDay(zone).offset)
         val range = TimeInstantRangeFilter.Builder()
             .setStartTime(day.atStartOfDay(zone).toInstant())
             .setEndTime(day.plusDays(1).atStartOfDay(zone).toInstant())
@@ -94,9 +97,10 @@ class HealthConnectSource(private val context: Context) : StepSource {
         val hours = mutableMapOf<Int, Int>()
         for (bucket in read(range)) {
             val steps = bucket.get(StepsRecord.STEPS_COUNT_TOTAL) ?: continue
+            if (bucket.getZoneOffset(StepsRecord.STEPS_COUNT_TOTAL) !in own) return null
             hours.merge(bucket.startTime.atZone(zone).hour, steps.toInt(), Int::plus)
         }
-        return hours
+        return hours.takeIf { it.isNotEmpty() }
     }
 
     private suspend fun read(range: TimeRangeFilter): List<AggregateRecordsGroupedByDurationResponse<Long>> {

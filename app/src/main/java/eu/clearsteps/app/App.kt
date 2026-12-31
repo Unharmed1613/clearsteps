@@ -44,7 +44,7 @@ class App : Application() {
 
     val sync by lazy { StepSync(source, repository, settings, ::now, after = { widgets.refresh() }) }
 
-    val backup by lazy { Backup(contentResolver, repository, settings, { widgets.refresh() }) { now().toLocalDate() } }
+    val backup by lazy { Backup(contentResolver, repository, settings, sync, { widgets.refresh() }) { now().toLocalDate() } }
 
     override fun onCreate() {
         super.onCreate()

@@ -9,7 +9,11 @@ import eu.clearsteps.app.core.Units
 import eu.clearsteps.app.testDay
 import eu.clearsteps.app.testToday
 import java.io.File
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -22,7 +26,7 @@ import org.junit.runner.RunWith
 class BackupTest {
     private val f = Fixture()
     private var refreshed = 0
-    private val backup = Backup(f.context.contentResolver, f.repository, f.settings, { refreshed++ }, { testToday })
+    private val backup = Backup(f.context.contentResolver, f.repository, f.settings, f.sync, { refreshed++ }, { testToday })
     private val file = File(f.context.cacheDir, "test-backup.json")
     private val uri = Uri.fromFile(file)
 
@@ -58,6 +62,23 @@ class BackupTest {
         assertEquals(DecodeResult.NotABackup, backup.read(uri))
         assertNull(backup.read(Uri.fromFile(File(f.context.cacheDir, "missing.json"))))
         assertEquals(listOf(testDay(1, 9 to 500)), stored())
+    }
+
+    @Test fun importWaitsForARunningRead() = runBlocking {
+        f.repository.put(listOf(testDay(1, 9 to 500)))
+        assertTrue(backup.export(uri))
+        val file = (backup.read(uri) as DecodeResult.Ok).file
+
+        f.source.add(testDay(2, 9 to 999))
+        f.source.gate = CompletableDeferred()
+        val sync = launch { f.sync.sync() }
+        f.source.reading.await()
+        val import = launch { backup.import(file) }
+        delay(500)
+        f.source.gate!!.complete(Unit)
+        joinAll(sync, import)
+        assertEquals(listOf(testDay(1, 9 to 500)), stored())
+        assertNull(f.settings.lastSync.first())
     }
 
     @Test fun aFileOver8MbIsRefused() = runBlocking {

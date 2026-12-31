@@ -34,6 +34,11 @@ class WidgetContentTest {
         assertTrue(content.isToday)
     }
 
+    @Test fun aStateTheJobShouldHaveReplacedNamesItsTime() {
+        val content = content(listOf(day(0, 5000)), now.minusMinutes(40), background = true)
+        assertEquals(now.minusMinutes(40), content.asOf)
+    }
+
     @Test fun oldStateNamesItsDay() {
         val synced = today.minusDays(1).atTime(21, 40).atZone(zone)
         val content = content(listOf(day(1, 4000)), synced, background = false)

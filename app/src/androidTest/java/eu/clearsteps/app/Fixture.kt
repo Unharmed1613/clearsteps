@@ -18,6 +18,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.UUID
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -36,6 +37,10 @@ class FakeStepSource : StepSource {
     val stored = mutableMapOf<LocalDate, DaySteps>()
     val asked = mutableListOf<ClosedRange<LocalDate>>()
 
+    /** While set, a read waits for it; [reading] completes when one does. */
+    var gate: CompletableDeferred<Unit>? = null
+    val reading = CompletableDeferred<Unit>()
+
     fun add(vararg days: DaySteps) = days.forEach { stored[it.day] = it }
 
     override fun access() = granted
@@ -43,6 +48,10 @@ class FakeStepSource : StepSource {
     override suspend fun hours(from: LocalDate, toInclusive: LocalDate): List<DaySteps> {
         if (fails) throw StepSourceException(RuntimeException("test"))
         asked += from..toInclusive
+        gate?.let {
+            reading.complete(Unit)
+            it.await()
+        }
         return stored.values.filter { it.day in from..toInclusive }.sortedBy { it.day }
     }
 }

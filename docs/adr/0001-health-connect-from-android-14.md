@@ -2,7 +2,7 @@
 
 From Android 14 with SDK extension 20, Health Connect counts steps on the device once an app may read them. We only read, so there is no permanent service, no fixed notification and little battery use. The price is that older phones are left out at first, unlike in clearsum (Android 8).
 
-Status: accepted on 2026-12-24, subject to a one-day counting test on a real phone before building.
+Status: accepted on 2026-12-24. The one-day counting test on a real phone passed on 2026-12-30.
 
 ## Considered options
 
