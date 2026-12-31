@@ -57,7 +57,7 @@ class SettingsActions(
     val onHelp: () -> Unit = {},
 )
 
-private enum class Ask { SAVE, READ, DELETE }
+private enum class Ask { SAVE, DELETE }
 
 @Composable
 fun SettingsScreen(state: SettingsState, actions: SettingsActions) {
@@ -71,7 +71,7 @@ fun SettingsScreen(state: SettingsState, actions: SettingsActions) {
 
         SectionHeading(stringResource(R.string.backup))
         OutlinedButton(onClick = { ask = Ask.SAVE }) { Text(stringResource(R.string.save_backup)) }
-        OutlinedButton(onClick = { ask = Ask.READ }) { Text(stringResource(R.string.read_backup)) }
+        OutlinedButton(onClick = actions.onRead) { Text(stringResource(R.string.read_backup)) }
         OutlinedButton(onClick = { ask = Ask.DELETE }) {
             Text(stringResource(R.string.delete_history), color = MaterialTheme.colorScheme.error)
         }
@@ -89,7 +89,6 @@ fun SettingsScreen(state: SettingsState, actions: SettingsActions) {
     when (ask) {
         null -> Unit
         Ask.SAVE -> Question(R.string.save_warning, R.string.save, ::close, actions.onSave)
-        Ask.READ -> Question(R.string.read_warning, R.string.choose_file, ::close, actions.onRead)
         Ask.DELETE -> Question(
             if (state.access) R.string.delete_warning else R.string.delete_warning_no_access,
             R.string.delete, ::close, actions.onDelete,

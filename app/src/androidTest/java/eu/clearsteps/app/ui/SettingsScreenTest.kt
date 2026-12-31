@@ -42,6 +42,7 @@ class SettingsScreenTest {
     private var goal: Int? = 7000
     private var deleted = false
     private var access = true
+    private var chosen = false
     private var units by mutableStateOf(Units.METRIC)
 
     /** A dialog has a window of its own and so speaks the language of the device. */
@@ -55,6 +56,7 @@ class SettingsScreenTest {
                 onBody = { body = it; bodyChanges++ },
                 onUnits = { units = it },
                 onDelete = { deleted = true },
+                onRead = { chosen = true },
             ),
         )
     }
@@ -110,6 +112,13 @@ class SettingsScreenTest {
         rule.runOnUiThread { model.delete() }
         rule.waitUntil(5_000) { model.notice.value == Notice.DELETED_NOT_READ }
         f.close()
+    }
+
+    /** What reading replaces is asked once, after the file has been read. */
+    @Test fun readingGoesStraightToTheFile() {
+        show()
+        rule.onNodeWithText("Read backup file").performScrollTo().performClick()
+        assertEquals(true, chosen)
     }
 
     @Test fun savingWarnsThatTheFileIsOpen() {

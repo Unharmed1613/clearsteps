@@ -108,7 +108,6 @@
     <string name="read_warning">This replaces your history and your settings in clearsteps.</string>
     <string name="delete_warning">The history in clearsteps will be deleted. The last 30 days are then read again from Health Connect. To delete those too, delete them in Health Connect first.</string>
     <string name="save">Save</string>
-    <string name="choose_file">Choose file</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
