@@ -1,6 +1,11 @@
 package eu.clearsteps.app.ui
 
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearsteps.app.Fixture
 import eu.clearsteps.app.core.Gap
 import eu.clearsteps.app.health.Access
@@ -24,9 +29,20 @@ class TodayViewModelTest {
     private val f = Fixture()
     private var widget = false
 
-    @After fun close() = f.close()
+    private val store = ViewModelStore()
 
-    private fun model() = TodayViewModel(f.sync, f.repository, f.settings, f.source, { f.now }) { widget }
+    /** The models first: left running, they would read a closed database in a later test. */
+    @After fun close() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { store.clear() }
+        f.close()
+    }
+
+    private fun model() = ViewModelProvider(
+        store,
+        viewModelFactory {
+            initializer { TodayViewModel(f.sync, f.repository, f.settings, f.source, { f.now }) { widget } }
+        },
+    )[TodayViewModel::class.java]
 
     private suspend fun TodayViewModel.await(ok: (TodayState) -> Boolean) =
         withTimeout(5_000) { state.filterNotNull().first(ok) }
