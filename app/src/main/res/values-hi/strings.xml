@@ -1,0 +1,128 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="rationale_title">clearsteps आपके कदम क्यों पढ़ता है</string>
+    <string name="rationale_steps">clearsteps Health Connect से सिर्फ़ आपके कदमों की संख्या पढ़ता है, ताकि आज का दिन, आपका इतिहास और आपका आम दिन दिखा सके। अगर आप विजेट लगाते हैं, तो उसे ताज़ा रखने के लिए यह बैकग्राउंड में भी पढ़ सकता है।</string>
+    <string name="rationale_stays">आपके कदम आपके फ़ोन पर ही रहते हैं। ऐप के पास इंटरनेट ऐक्सेस नहीं है।</string>
+    <string name="privacy_policy">निजता नीति</string>
+    <string name="approx_km">लगभग %1$s किमी</string>
+    <string name="approx_mi">लगभग %1$s मील</string>
+    <string name="approx_min">लगभग %1$s मिनट</string>
+    <string name="approx_h_min">लगभग %1$s घंटे %2$s मिनट</string>
+    <string name="approx_kcal">लगभग %1$s kcal</string>
+    <string name="usual_not_yet">7 दिन बाद आपको यहाँ अपना आम दिन दिखेगा।</string>
+    <string name="usual_hardly_any">इस समय तक आम तौर पर आपके न के बराबर कदम होते हैं।</string>
+    <string name="usual_weekday">%1$s इस समय तक आम तौर पर आपके लगभग %2$s कदम होते हैं।</string>
+    <string name="usual_all_days">इस समय तक आम तौर पर आपके लगभग %1$s कदम होते हैं।</string>
+    <string-array name="on_weekdays">
+        <item>सोमवार को</item>
+        <item>मंगलवार को</item>
+        <item>बुधवार को</item>
+        <item>गुरुवार को</item>
+        <item>शुक्रवार को</item>
+        <item>शनिवार को</item>
+        <item>रविवार को</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s कदम</item>
+        <item quantity="other">%1$s कदम</item>
+    </plurals>
+    <string name="back">वापस</string>
+    <string name="welcome_access">अपने कदम पढ़ने की अनुमति दें</string>
+    <string name="welcome_access_reason">clearsteps सिर्फ़ आपके कदम पढ़ता है। वे आपके फ़ोन पर ही रहते हैं।</string>
+    <string name="welcome_height">आपकी लंबाई कितनी है?</string>
+    <string name="welcome_height_reason">आपकी लंबाई से दूरी का हिसाब लगता है। आप इसे खाली छोड़ सकते हैं।</string>
+    <string name="welcome_weight">आपका वज़न कितना है?</string>
+    <string name="welcome_weight_reason">आपके वज़न से कैलोरी का हिसाब लगता है। आप इसे खाली छोड़ सकते हैं।</string>
+    <string name="welcome_goal">आपका रोज़ का लक्ष्य</string>
+    <string name="welcome_goal_reason">आप एक दिन में इतने कदम पूरे करना चाहते हैं। इसे बाद में बदला या बंद किया जा सकता है।</string>
+    <string name="allow_access">अनुमति दें</string>
+    <string name="access_granted">अनुमति मिल गई।</string>
+    <string name="next">आगे</string>
+    <string name="done">हो गया</string>
+    <string name="height_cm">लंबाई (सेमी)</string>
+    <string name="height_ft">फ़ुट</string>
+    <string name="height_in">इंच</string>
+    <string name="weight_kg">वज़न (किग्रा)</string>
+    <string name="weight_lb">वज़न (पाउंड)</string>
+    <string name="goal_steps">रोज़ के कदम</string>
+    <string name="height_error_cm">100 से 250 सेमी के बीच की लंबाई डालें।</string>
+    <string name="height_error_ft">3 फ़ुट 4 इंच से 8 फ़ुट 2 इंच के बीच की लंबाई डालें।</string>
+    <string name="weight_error_kg">25 से 300 किग्रा के बीच का वज़न डालें।</string>
+    <string name="weight_error_lb">56 से 661 पाउंड के बीच का वज़न डालें।</string>
+    <string name="goal_error">500 से 1,00,000 कदम के बीच का लक्ष्य डालें।</string>
+    <string name="history">इतिहास</string>
+    <string name="settings">सेटिंग</string>
+    <string name="help">सहायता</string>
+    <string name="allow">अनुमति दें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="no_data_today">आज अभी तक कोई डेटा नहीं</string>
+    <string name="last_seven_days">पिछले 7 दिन</string>
+    <string name="card_no_access">clearsteps को आपके कदम पढ़ने की अनुमति नहीं है। आपका इतिहास बना रहेगा।</string>
+    <string name="card_old_android">Android का यह वर्शन अभी खुद कदम नहीं गिनता। जो सिस्टम अपडेट बाकी है, उसे इंस्टॉल करें।</string>
+    <string name="card_widget">विजेट को ताज़ा रखने के लिए clearsteps को बैकग्राउंड में आपके कदम पढ़ने होंगे।</string>
+    <string name="card_gap">लगता है कुछ कदम छूट गए हैं।</string>
+    <string name="card_gap_action">क्यों?</string>
+    <string name="day_line">दिन का ग्राफ़: %1$s।</string>
+    <string name="day_line_usual">दिन का ग्राफ़: %1$s। आम दिन के आख़िर में: लगभग %2$s।</string>
+    <string name="day_line_empty">दिन का ग्राफ़: कोई डेटा नहीं।</string>
+    <string name="day_without_data">%1$s, कोई डेटा नहीं</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, लक्ष्य पूरा हुआ</string>
+    <string name="day_missed">%1$s, लक्ष्य पूरा नहीं हुआ</string>
+    <plurals name="steps_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">कदम</item>
+        <item quantity="other">कदम</item>
+    </plurals>
+    <string name="previous_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="no_data_day">इस दिन का कोई डेटा नहीं</string>
+    <string name="missing_steps">कदम छूट गए?</string>
+    <string name="help_gaps">पिछले 7 दिनों के गैप</string>
+    <string name="help_no_gaps">कोई गैप नहीं मिला।</string>
+    <string name="help_causes">संभावित कारण</string>
+    <string name="help_phone">फ़ोन आपके पास नहीं था, बंद था या उसकी बैटरी ख़त्म हो गई थी।</string>
+    <string name="help_update">हो सकता है कि आपका Android वर्शन अभी खुद कदम न गिनता हो। जो सिस्टम अपडेट बाकी है, उसे इंस्टॉल करें।</string>
+    <string name="help_watch">हो सकता है कि आपकी घड़ी या बैंड का ऐप Health Connect में डेटा न लिखता हो। उसकी सेटिंग जाँचें।</string>
+    <string name="open_health_connect">Health Connect खोलें</string>
+    <string name="gap_today">आज %1$s से %2$s तक</string>
+    <string name="gap_yesterday">कल %1$s से %2$s तक</string>
+    <string name="gap_day">%1$s, %2$s से %3$s तक</string>
+    <string name="widget_as_of">%1$s तक</string>
+    <string name="widget_description">आज के कदम और पिछले सात दिन</string>
+    <string name="widget_preview_number">6,240</string>
+    <string name="widget_preview_label">कदम</string>
+    <string name="daily_goal">रोज़ का लक्ष्य</string>
+    <string name="about_you">आपके बारे में</string>
+    <string name="step_length_cm">एक कदम की दूरी (सेमी)</string>
+    <string name="step_length_in">एक कदम की दूरी (इंच)</string>
+    <string name="step_length_hint">इसे खाली छोड़ें, तो एक कदम की दूरी आपकी लंबाई से निकाली जाएगी।</string>
+    <string name="step_error_cm">एक कदम की दूरी 30 से 150 सेमी के बीच डालें।</string>
+    <string name="step_error_in">एक कदम की दूरी 12 से 59 इंच के बीच डालें।</string>
+    <string name="kilometres">किलोमीटर</string>
+    <string name="miles">मील</string>
+    <string name="backup">बैकअप और डेटा</string>
+    <string name="save_backup">बैकअप फ़ाइल सहेजें</string>
+    <string name="read_backup">बैकअप फ़ाइल से वापस लाएँ</string>
+    <string name="delete_history">इतिहास हटाएँ</string>
+    <string name="save_warning">यह फ़ाइल एन्क्रिप्ट नहीं होती। जो भी इसे खोलेगा, उसे आपके कदम, आपकी लंबाई और आपका वज़न दिखेगा।</string>
+    <string name="read_warning">इससे clearsteps में आपका इतिहास और आपकी सेटिंग बदल जाएँगी।</string>
+    <string name="delete_warning">clearsteps का इतिहास हटा दिया जाएगा। इसके बाद पिछले 30 दिन Health Connect से फिर पढ़े जाएँगे। उन्हें भी हटाना हो, तो पहले उन्हें Health Connect में हटाएँ।</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="replace">बदलें</string>
+    <string name="permissions">अनुमतियाँ</string>
+    <string name="steps_allowed">कदम पढ़ना: अनुमति है</string>
+    <string name="steps_not_allowed">कदम पढ़ना: अनुमति नहीं है</string>
+    <string name="background_allowed">बैकग्राउंड में पढ़ना: अनुमति है</string>
+    <string name="background_not_allowed">बैकग्राउंड में पढ़ना: अनुमति नहीं है। इसकी ज़रूरत सिर्फ़ विजेट को है।</string>
+    <string name="change_permissions">Health Connect में बदलें</string>
+    <string name="notice_saved">बैकअप फ़ाइल सहेजी गई।</string>
+    <string name="notice_not_saved">फ़ाइल सहेजी नहीं जा सकी।</string>
+    <string name="notice_read">बैकअप फ़ाइल से डेटा वापस लाया गया।</string>
+    <string name="notice_too_new">यह फ़ाइल clearsteps के किसी नए वर्शन की है। पहले ऐप अपडेट करें।</string>
+    <string name="notice_not_a_backup">यह clearsteps की बैकअप फ़ाइल नहीं है।</string>
+    <string name="notice_not_read">फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="delete_warning_no_access">clearsteps का इतिहास हटा दिया जाएगा। clearsteps को अभी कदम पढ़ने की अनुमति नहीं है, इसलिए कुछ भी फिर से नहीं पढ़ा जाएगा।</string>
+    <string name="notice_deleted_not_read">इतिहास हटा दिया गया। Health Connect से कुछ भी पढ़ा नहीं जा सका।</string>
+</resources>

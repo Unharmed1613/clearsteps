@@ -1,0 +1,132 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="rationale_title">Навіщо clearsteps читає ваші кроки</string>
+    <string name="rationale_steps">clearsteps читає з Health Connect лише кількість кроків, щоб показувати сьогоднішній день, історію та ваш звичайний день. Якщо ви додасте віджет, застосунок може читати кроки й у фоні, щоб віджет залишався актуальним.</string>
+    <string name="rationale_stays">Ваші кроки залишаються на телефоні. Застосунок не має доступу до інтернету.</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="approx_km">близько %1$s км</string>
+    <string name="approx_mi">близько %1$s милі</string>
+    <string name="approx_min">близько %1$s хв</string>
+    <string name="approx_h_min">близько %1$s год %2$s хв</string>
+    <string name="approx_kcal">близько %1$s ккал</string>
+    <string name="usual_not_yet">Через 7 днів тут з’явиться ваш звичайний день.</string>
+    <string name="usual_hardly_any">На цей час у вас зазвичай майже немає кроків.</string>
+    <string name="usual_weekday">%1$s на цей час у вас зазвичай близько %2$s.</string>
+    <string name="usual_all_days">На цей час у вас зазвичай близько %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>Щопонеділка</item>
+        <item>Щовівторка</item>
+        <item>Щосереди</item>
+        <item>Щочетверга</item>
+        <item>Щоп’ятниці</item>
+        <item>Щосуботи</item>
+        <item>Щонеділі</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s крок</item>
+        <item quantity="few">%1$s кроки</item>
+        <item quantity="many">%1$s кроків</item>
+        <item quantity="other">%1$s кроку</item>
+    </plurals>
+    <string name="back">Назад</string>
+    <string name="welcome_access">Доступ до ваших кроків</string>
+    <string name="welcome_access_reason">clearsteps читає лише кроки. Вони залишаються на вашому телефоні.</string>
+    <string name="welcome_height">Який у вас зріст?</string>
+    <string name="welcome_height_reason">За зростом розраховується відстань. Можна не вказувати.</string>
+    <string name="welcome_weight">Скільки ви важите?</string>
+    <string name="welcome_weight_reason">За вагою розраховуються калорії. Можна не вказувати.</string>
+    <string name="welcome_goal">Ваша денна мета</string>
+    <string name="welcome_goal_reason">Стільки кроків ви хочете проходити за день. Пізніше мету можна змінити або вимкнути.</string>
+    <string name="allow_access">Дозволити доступ</string>
+    <string name="access_granted">Доступ дозволено.</string>
+    <string name="next">Далі</string>
+    <string name="done">Готово</string>
+    <string name="height_cm">Зріст у см</string>
+    <string name="height_ft">Фути</string>
+    <string name="height_in">Дюйми</string>
+    <string name="weight_kg">Вага в кг</string>
+    <string name="weight_lb">Вага у фунтах</string>
+    <string name="goal_steps">Кроків на день</string>
+    <string name="height_error_cm">Введіть зріст від 100 до 250 см.</string>
+    <string name="height_error_ft">Введіть зріст від 3 футів 4 дюймів до 8 футів 2 дюймів.</string>
+    <string name="weight_error_kg">Введіть вагу від 25 до 300 кг.</string>
+    <string name="weight_error_lb">Введіть вагу від 56 до 661 фунта.</string>
+    <string name="goal_error">Введіть мету від 500 до 100 000 кроків.</string>
+    <string name="history">Історія</string>
+    <string name="settings">Налаштування</string>
+    <string name="help">Довідка</string>
+    <string name="allow">Дозволити</string>
+    <string name="not_now">Не зараз</string>
+    <string name="no_data_today">Сьогодні даних ще немає</string>
+    <string name="last_seven_days">Останні 7 днів</string>
+    <string name="card_no_access">clearsteps не має доступу до ваших кроків. Історія збережеться.</string>
+    <string name="card_old_android">Ця версія Android ще не рахує кроки сама. Установіть доступне оновлення системи.</string>
+    <string name="card_widget">Щоб віджет залишався актуальним, clearsteps має читати кроки у фоні.</string>
+    <string name="card_gap">Схоже, частини кроків бракує.</string>
+    <string name="card_gap_action">Чому?</string>
+    <string name="day_line">Перебіг дня: %1$s.</string>
+    <string name="day_line_usual">Перебіг дня: %1$s. Наприкінці звичайного дня — приблизно %2$s.</string>
+    <string name="day_line_empty">Перебіг дня: немає даних.</string>
+    <string name="day_without_data">%1$s, немає даних</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, мети досягнуто</string>
+    <string name="day_missed">%1$s, мети не досягнуто</string>
+    <plurals name="steps_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">крок</item>
+        <item quantity="few">кроки</item>
+        <item quantity="many">кроків</item>
+        <item quantity="other">кроку</item>
+    </plurals>
+    <string name="previous_month">Попередній місяць</string>
+    <string name="next_month">Наступний місяць</string>
+    <string name="no_data_day">За цей день немає даних</string>
+    <string name="missing_steps">Бракує кроків?</string>
+    <string name="help_gaps">Прогалини за останні 7 днів</string>
+    <string name="help_no_gaps">Прогалин не знайдено.</string>
+    <string name="help_causes">Можливі причини</string>
+    <string name="help_phone">Телефона не було з вами, він був вимкнений або розряджений.</string>
+    <string name="help_update">Можливо, ваша версія Android ще не рахує кроки сама. Установіть доступне оновлення системи.</string>
+    <string name="help_watch">Можливо, застосунок вашого годинника або браслета не записує кроки в Health Connect. Перевірте його налаштування.</string>
+    <string name="open_health_connect">Відкрити Health Connect</string>
+    <string name="gap_today">Сьогодні з %1$s до %2$s</string>
+    <string name="gap_yesterday">Учора з %1$s до %2$s</string>
+    <string name="gap_day">%1$s, з %2$s до %3$s</string>
+    <string name="widget_as_of">Дані: %1$s</string>
+    <string name="widget_description">Кроки за сьогодні й останні сім днів</string>
+    <string name="widget_preview_number">6 240</string>
+    <string name="widget_preview_label">кроків</string>
+    <string name="daily_goal">Денна мета</string>
+    <string name="about_you">Про вас</string>
+    <string name="step_length_cm">Довжина кроку в см</string>
+    <string name="step_length_in">Довжина кроку в дюймах</string>
+    <string name="step_length_hint">Якщо не вказати довжину кроку, вона розраховується за зростом.</string>
+    <string name="step_error_cm">Введіть довжину кроку від 30 до 150 см.</string>
+    <string name="step_error_in">Введіть довжину кроку від 12 до 59 дюймів.</string>
+    <string name="kilometres">Кілометри</string>
+    <string name="miles">Милі</string>
+    <string name="backup">Резервна копія та дані</string>
+    <string name="save_backup">Зберегти резервну копію</string>
+    <string name="read_backup">Відновити з копії</string>
+    <string name="delete_history">Видалити історію</string>
+    <string name="save_warning">Файл не зашифровано. Кожен, хто його відкриє, побачить ваші кроки, зріст і вагу.</string>
+    <string name="read_warning">Вашу історію та налаштування в clearsteps буде замінено.</string>
+    <string name="delete_warning">Історію в clearsteps буде видалено. Потім останні 30 днів буде знову прочитано з Health Connect. Щоб видалити і їх, спершу видаліть їх у Health Connect.</string>
+    <string name="save">Зберегти</string>
+    <string name="delete">Видалити</string>
+    <string name="cancel">Скасувати</string>
+    <string name="ok">ОК</string>
+    <string name="replace">Замінити</string>
+    <string name="permissions">Дозволи</string>
+    <string name="steps_allowed">Читання кроків: дозволено</string>
+    <string name="steps_not_allowed">Читання кроків: не дозволено</string>
+    <string name="background_allowed">Читання у фоні: дозволено</string>
+    <string name="background_not_allowed">Читання у фоні: не дозволено. Воно потрібне лише віджету.</string>
+    <string name="change_permissions">Змінити в Health Connect</string>
+    <string name="notice_saved">Резервну копію збережено.</string>
+    <string name="notice_not_saved">Не вдалося зберегти файл.</string>
+    <string name="notice_read">Дані з копії відновлено.</string>
+    <string name="notice_too_new">Цей файл створено в новішій версії clearsteps. Спершу оновіть застосунок.</string>
+    <string name="notice_not_a_backup">Цей файл не є резервною копією clearsteps.</string>
+    <string name="notice_not_read">Не вдалося прочитати файл.</string>
+    <string name="delete_warning_no_access">Історію в clearsteps буде видалено. Зараз clearsteps не має доступу до кроків, тому знову нічого прочитано не буде.</string>
+    <string name="notice_deleted_not_read">Історію видалено. З Health Connect нічого не вдалося прочитати.</string>
+</resources>

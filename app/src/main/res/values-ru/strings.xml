@@ -1,0 +1,132 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="rationale_title">Зачем clearsteps читает ваши шаги</string>
+    <string name="rationale_steps">clearsteps читает из Health Connect только количество шагов, чтобы показывать сегодняшний день, историю и ваш обычный день. Если вы добавите виджет, приложение может читать шаги и в фоне, чтобы виджет оставался актуальным.</string>
+    <string name="rationale_stays">Ваши шаги остаются на телефоне. У приложения нет доступа в интернет.</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="approx_km">около %1$s км</string>
+    <string name="approx_mi">около %1$s мили</string>
+    <string name="approx_min">около %1$s мин</string>
+    <string name="approx_h_min">около %1$s ч %2$s мин</string>
+    <string name="approx_kcal">около %1$s ккал</string>
+    <string name="usual_not_yet">Через 7 дней здесь появится ваш обычный день.</string>
+    <string name="usual_hardly_any">К этому времени у вас обычно почти нет шагов.</string>
+    <string name="usual_weekday">%1$s к этому времени у вас обычно около %2$s.</string>
+    <string name="usual_all_days">К этому времени у вас обычно около %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>По понедельникам</item>
+        <item>По вторникам</item>
+        <item>По средам</item>
+        <item>По четвергам</item>
+        <item>По пятницам</item>
+        <item>По субботам</item>
+        <item>По воскресеньям</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s шаг</item>
+        <item quantity="few">%1$s шага</item>
+        <item quantity="many">%1$s шагов</item>
+        <item quantity="other">%1$s шага</item>
+    </plurals>
+    <string name="back">Назад</string>
+    <string name="welcome_access">Доступ к вашим шагам</string>
+    <string name="welcome_access_reason">clearsteps читает только шаги. Они остаются на вашем телефоне.</string>
+    <string name="welcome_height">Какой у вас рост?</string>
+    <string name="welcome_height_reason">По росту рассчитывается расстояние. Можно не указывать.</string>
+    <string name="welcome_weight">Сколько вы весите?</string>
+    <string name="welcome_weight_reason">По весу рассчитываются калории. Можно не указывать.</string>
+    <string name="welcome_goal">Ваша дневная цель</string>
+    <string name="welcome_goal_reason">Столько шагов вы хотите проходить за день. Позже цель можно изменить или отключить.</string>
+    <string name="allow_access">Разрешить доступ</string>
+    <string name="access_granted">Доступ разрешён.</string>
+    <string name="next">Далее</string>
+    <string name="done">Готово</string>
+    <string name="height_cm">Рост в см</string>
+    <string name="height_ft">Футы</string>
+    <string name="height_in">Дюймы</string>
+    <string name="weight_kg">Вес в кг</string>
+    <string name="weight_lb">Вес в фунтах</string>
+    <string name="goal_steps">Шагов в день</string>
+    <string name="height_error_cm">Введите рост от 100 до 250 см.</string>
+    <string name="height_error_ft">Введите рост от 3 футов 4 дюймов до 8 футов 2 дюймов.</string>
+    <string name="weight_error_kg">Введите вес от 25 до 300 кг.</string>
+    <string name="weight_error_lb">Введите вес от 56 до 661 фунта.</string>
+    <string name="goal_error">Введите цель от 500 до 100 000 шагов.</string>
+    <string name="history">История</string>
+    <string name="settings">Настройки</string>
+    <string name="help">Справка</string>
+    <string name="allow">Разрешить</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="no_data_today">Сегодня данных пока нет</string>
+    <string name="last_seven_days">Последние 7 дней</string>
+    <string name="card_no_access">У clearsteps нет доступа к вашим шагам. История сохранится.</string>
+    <string name="card_old_android">Эта версия Android ещё не считает шаги сама. Установите доступное обновление системы.</string>
+    <string name="card_widget">Чтобы виджет оставался актуальным, clearsteps нужно читать шаги в фоне.</string>
+    <string name="card_gap">Похоже, части шагов не хватает.</string>
+    <string name="card_gap_action">Почему?</string>
+    <string name="day_line">Ход дня: %1$s.</string>
+    <string name="day_line_usual">Ход дня: %1$s. К концу обычного дня — примерно %2$s.</string>
+    <string name="day_line_empty">Ход дня: нет данных.</string>
+    <string name="day_without_data">%1$s, нет данных</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, цель достигнута</string>
+    <string name="day_missed">%1$s, цель не достигнута</string>
+    <plurals name="steps_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">шаг</item>
+        <item quantity="few">шага</item>
+        <item quantity="many">шагов</item>
+        <item quantity="other">шага</item>
+    </plurals>
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
+    <string name="no_data_day">За этот день нет данных</string>
+    <string name="missing_steps">Не хватает шагов?</string>
+    <string name="help_gaps">Пробелы за последние 7 дней</string>
+    <string name="help_no_gaps">Пробелов не найдено.</string>
+    <string name="help_causes">Возможные причины</string>
+    <string name="help_phone">Телефона не было с вами, он был выключен или разряжен.</string>
+    <string name="help_update">Возможно, ваша версия Android ещё не считает шаги сама. Установите доступное обновление системы.</string>
+    <string name="help_watch">Возможно, приложение ваших часов или браслета не записывает шаги в Health Connect. Проверьте его настройки.</string>
+    <string name="open_health_connect">Открыть Health Connect</string>
+    <string name="gap_today">Сегодня с %1$s до %2$s</string>
+    <string name="gap_yesterday">Вчера с %1$s до %2$s</string>
+    <string name="gap_day">%1$s, с %2$s до %3$s</string>
+    <string name="widget_as_of">Данные: %1$s</string>
+    <string name="widget_description">Шаги за сегодня и последние семь дней</string>
+    <string name="widget_preview_number">6 240</string>
+    <string name="widget_preview_label">шагов</string>
+    <string name="daily_goal">Дневная цель</string>
+    <string name="about_you">О вас</string>
+    <string name="step_length_cm">Длина шага в см</string>
+    <string name="step_length_in">Длина шага в дюймах</string>
+    <string name="step_length_hint">Если не указать длину шага, она рассчитывается по росту.</string>
+    <string name="step_error_cm">Введите длину шага от 30 до 150 см.</string>
+    <string name="step_error_in">Введите длину шага от 12 до 59 дюймов.</string>
+    <string name="kilometres">Километры</string>
+    <string name="miles">Мили</string>
+    <string name="backup">Резервная копия и данные</string>
+    <string name="save_backup">Сохранить резервную копию</string>
+    <string name="read_backup">Восстановить из копии</string>
+    <string name="delete_history">Удалить историю</string>
+    <string name="save_warning">Файл не зашифрован. Любой, кто его откроет, увидит ваши шаги, рост и вес.</string>
+    <string name="read_warning">Ваша история и настройки в clearsteps будут заменены.</string>
+    <string name="delete_warning">История в clearsteps будет удалена. Затем последние 30 дней будут заново прочитаны из Health Connect. Чтобы удалить и их, сначала удалите их в Health Connect.</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="cancel">Отмена</string>
+    <string name="ok">ОК</string>
+    <string name="replace">Заменить</string>
+    <string name="permissions">Разрешения</string>
+    <string name="steps_allowed">Чтение шагов: разрешено</string>
+    <string name="steps_not_allowed">Чтение шагов: не разрешено</string>
+    <string name="background_allowed">Чтение в фоне: разрешено</string>
+    <string name="background_not_allowed">Чтение в фоне: не разрешено. Оно нужно только виджету.</string>
+    <string name="change_permissions">Изменить в Health Connect</string>
+    <string name="notice_saved">Резервная копия сохранена.</string>
+    <string name="notice_not_saved">Не удалось сохранить файл.</string>
+    <string name="notice_read">Данные из копии восстановлены.</string>
+    <string name="notice_too_new">Этот файл создан в более новой версии clearsteps. Сначала обновите приложение.</string>
+    <string name="notice_not_a_backup">Этот файл не является резервной копией clearsteps.</string>
+    <string name="notice_not_read">Не удалось прочитать файл.</string>
+    <string name="delete_warning_no_access">История в clearsteps будет удалена. Сейчас у clearsteps нет доступа к шагам, поэтому заново ничего прочитано не будет.</string>
+    <string name="notice_deleted_not_read">История удалена. Из Health Connect ничего прочитать не удалось.</string>
+</resources>

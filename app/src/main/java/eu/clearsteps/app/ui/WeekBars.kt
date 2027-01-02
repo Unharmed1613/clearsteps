@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -51,7 +53,8 @@ fun WeekBars(days: List<DaySteps>, goals: List<DatedGoal>, today: LocalDate, onD
     val locale = Wording(context).locale
     val goal = goals.goalOn(today)
     val top = maxOf(goal ?: 0, days.maxOfOrNull { it.total ?: 0 } ?: 0, 1)
-    Box(Modifier.fillMaxWidth()) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val names = weekdayStyle(locale, with(LocalDensity.current) { ((maxWidth - 6.dp * 6) / 7).roundToPx() })
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (day in days) {
                 val total = day.total
@@ -84,7 +87,7 @@ fun WeekBars(days: List<DaySteps>, goals: List<DatedGoal>, today: LocalDate, onD
                         }
                     }
                     Text(
-                        day.day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
+                        day.day.dayOfWeek.getDisplayName(names, locale),
                         Modifier.padding(top = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
                         textAlign = TextAlign.Center,

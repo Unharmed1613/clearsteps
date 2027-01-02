@@ -1,0 +1,132 @@
+<resources>
+    <string name="rationale_title">Dlaczego clearsteps odczytuje twoje kroki</string>
+    <string name="rationale_steps">clearsteps odczytuje z Health Connect tylko liczbę kroków, aby pokazać dzisiejszy dzień, historię i twój typowy dzień. Jeśli dodasz widżet, aplikacja może też odczytywać kroki w tle, aby widżet był aktualny.</string>
+    <string name="rationale_stays">Twoje kroki zostają na telefonie. Aplikacja nie ma dostępu do internetu.</string>
+    <string name="privacy_policy">Polityka prywatności</string>
+    <string name="approx_km">ok. %1$s km</string>
+    <string name="approx_mi">ok. %1$s mili</string>
+    <string name="approx_min">ok. %1$s min</string>
+    <string name="approx_h_min">ok. %1$s godz. %2$s min</string>
+    <string name="approx_kcal">ok. %1$s kcal</string>
+    <string name="usual_not_yet">Po 7 dniach zobaczysz tu swój typowy dzień.</string>
+    <string name="usual_hardly_any">O tej porze nie masz zwykle jeszcze prawie żadnych kroków.</string>
+    <string name="usual_weekday">%1$s masz o tej porze zwykle około %2$s.</string>
+    <string name="usual_all_days">O tej porze masz zwykle około %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>W poniedziałki</item>
+        <item>We wtorki</item>
+        <item>W środy</item>
+        <item>W czwartki</item>
+        <item>W piątki</item>
+        <item>W soboty</item>
+        <item>W niedziele</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s krok</item>
+        <item quantity="few">%1$s kroki</item>
+        <item quantity="many">%1$s kroków</item>
+        <item quantity="other">%1$s kroku</item>
+    </plurals>
+    <string name="back">Wstecz</string>
+    <string name="welcome_access">Dostęp do twoich kroków</string>
+    <string name="welcome_access_reason">clearsteps odczytuje tylko kroki. Zostają one na twoim telefonie.</string>
+    <string name="welcome_height">Ile masz wzrostu?</string>
+    <string name="welcome_height_reason">Na podstawie wzrostu obliczany jest dystans. Możesz to pominąć.</string>
+    <string name="welcome_weight">Ile ważysz?</string>
+    <string name="welcome_weight_reason">Na podstawie wagi obliczane są kalorie. Możesz to pominąć.</string>
+    <string name="welcome_goal">Twój dzienny cel</string>
+    <string name="welcome_goal_reason">Tyle kroków chcesz robić dziennie. Później możesz zmienić cel lub go wyłączyć.</string>
+    <string name="allow_access">Zezwól na dostęp</string>
+    <string name="access_granted">Zezwolono na dostęp.</string>
+    <string name="next">Dalej</string>
+    <string name="done">Gotowe</string>
+    <string name="height_cm">Wzrost w cm</string>
+    <string name="height_ft">Stopy</string>
+    <string name="height_in">Cale</string>
+    <string name="weight_kg">Waga w kg</string>
+    <string name="weight_lb">Waga w funtach</string>
+    <string name="goal_steps">Kroki dziennie</string>
+    <string name="height_error_cm">Podaj wzrost od 100 do 250 cm.</string>
+    <string name="height_error_ft">Podaj wzrost od 3 stóp 4 cali do 8 stóp 2 cali.</string>
+    <string name="weight_error_kg">Podaj wagę od 25 do 300 kg.</string>
+    <string name="weight_error_lb">Podaj wagę od 56 do 661 funtów.</string>
+    <string name="goal_error">Podaj cel od 500 do 100 000 kroków.</string>
+    <string name="history">Historia</string>
+    <string name="settings">Ustawienia</string>
+    <string name="help">Pomoc</string>
+    <string name="allow">Zezwól</string>
+    <string name="not_now">Nie teraz</string>
+    <string name="no_data_today">Dzisiaj nie ma jeszcze danych</string>
+    <string name="last_seven_days">Ostatnie 7 dni</string>
+    <string name="card_no_access">clearsteps nie ma dostępu do twoich kroków. Historia zostaje.</string>
+    <string name="card_old_android">Ta wersja Androida nie liczy jeszcze kroków sama. Zainstaluj oczekującą aktualizację systemu.</string>
+    <string name="card_widget">Aby widżet był aktualny, clearsteps musi odczytywać kroki w tle.</string>
+    <string name="card_gap">Wygląda na to, że brakuje kroków.</string>
+    <string name="card_gap_action">Dlaczego?</string>
+    <string name="day_line">Przebieg dnia: %1$s.</string>
+    <string name="day_line_usual">Przebieg dnia: %1$s. Na koniec typowego dnia: mniej więcej %2$s.</string>
+    <string name="day_line_empty">Przebieg dnia: brak danych.</string>
+    <string name="day_without_data">%1$s, brak danych</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, cel osiągnięty</string>
+    <string name="day_missed">%1$s, cel nieosiągnięty</string>
+    <plurals name="steps_unit">
+        <item quantity="one">krok</item>
+        <item quantity="few">kroki</item>
+        <item quantity="many">kroków</item>
+        <item quantity="other">kroku</item>
+    </plurals>
+    <string name="previous_month">Poprzedni miesiąc</string>
+    <string name="next_month">Następny miesiąc</string>
+    <string name="no_data_day">Brak danych z tego dnia</string>
+    <string name="missing_steps">Brakuje kroków?</string>
+    <string name="help_gaps">Luki z ostatnich 7 dni</string>
+    <string name="help_no_gaps">Nie znaleziono luk.</string>
+    <string name="help_causes">Możliwe przyczyny</string>
+    <string name="help_phone">Telefon nie był przy tobie albo był wyłączony lub rozładowany.</string>
+    <string name="help_update">Być może twoja wersja Androida nie liczy jeszcze kroków sama. Zainstaluj oczekującą aktualizację systemu.</string>
+    <string name="help_watch">Być może aplikacja twojego zegarka lub opaski nie zapisuje kroków w Health Connect. Sprawdź jej ustawienia.</string>
+    <string name="open_health_connect">Otwórz Health Connect</string>
+    <string name="gap_today">Dzisiaj od %1$s do %2$s</string>
+    <string name="gap_yesterday">Wczoraj od %1$s do %2$s</string>
+    <string name="gap_day">%1$s, od %2$s do %3$s</string>
+    <string name="widget_as_of">Stan: %1$s</string>
+    <string name="widget_description">Dzisiejsze kroki i ostatnie siedem dni</string>
+    <string name="widget_preview_number">6 240</string>
+    <string name="widget_preview_label">kroków</string>
+    <string name="daily_goal">Dzienny cel</string>
+    <string name="about_you">O tobie</string>
+    <string name="step_length_cm">Długość kroku w cm</string>
+    <string name="step_length_in">Długość kroku w calach</string>
+    <string name="step_length_hint">Jeśli zostawisz to pole puste, długość kroku zostanie obliczona na podstawie wzrostu.</string>
+    <string name="step_error_cm">Podaj długość kroku od 30 do 150 cm.</string>
+    <string name="step_error_in">Podaj długość kroku od 12 do 59 cali.</string>
+    <string name="kilometres">Kilometry</string>
+    <string name="miles">Mile</string>
+    <string name="backup">Kopia zapasowa i dane</string>
+    <string name="save_backup">Zapisz kopię zapasową</string>
+    <string name="read_backup">Przywróć kopię zapasową</string>
+    <string name="delete_history">Usuń historię</string>
+    <string name="save_warning">Plik nie jest zaszyfrowany. Każdy, kto go otworzy, zobaczy twoje kroki, wzrost i wagę.</string>
+    <string name="read_warning">Zastąpi to twoją historię i ustawienia w clearsteps.</string>
+    <string name="delete_warning">Historia w clearsteps zostanie usunięta. Następnie ostatnie 30 dni zostanie ponownie odczytane z Health Connect. Aby usunąć także te dni, najpierw usuń je w Health Connect.</string>
+    <string name="save">Zapisz</string>
+    <string name="delete">Usuń</string>
+    <string name="cancel">Anuluj</string>
+    <string name="ok">OK</string>
+    <string name="replace">Zastąp</string>
+    <string name="permissions">Uprawnienia</string>
+    <string name="steps_allowed">Odczyt kroków: dozwolony</string>
+    <string name="steps_not_allowed">Odczyt kroków: niedozwolony</string>
+    <string name="background_allowed">Odczyt w tle: dozwolony</string>
+    <string name="background_not_allowed">Odczyt w tle: niedozwolony. Potrzebuje go tylko widżet.</string>
+    <string name="change_permissions">Zmień w Health Connect</string>
+    <string name="notice_saved">Zapisano kopię zapasową.</string>
+    <string name="notice_not_saved">Nie udało się zapisać pliku.</string>
+    <string name="notice_read">Przywrócono kopię zapasową.</string>
+    <string name="notice_too_new">Ten plik pochodzi z nowszej wersji clearsteps. Najpierw zaktualizuj aplikację.</string>
+    <string name="notice_not_a_backup">Ten plik nie jest kopią zapasową clearsteps.</string>
+    <string name="notice_not_read">Nie udało się odczytać pliku.</string>
+    <string name="delete_warning_no_access">Historia w clearsteps zostanie usunięta. clearsteps nie ma teraz dostępu do kroków, więc nic nie zostanie odczytane ponownie.</string>
+    <string name="notice_deleted_not_read">Historia została usunięta. Z Health Connect nie udało się nic odczytać.</string>
+</resources>

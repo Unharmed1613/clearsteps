@@ -1,0 +1,128 @@
+<resources>
+    <string name="rationale_title">Waarom clearsteps je stappen leest</string>
+    <string name="rationale_steps">clearsteps leest uit Health Connect alleen je aantal stappen, om vandaag, je geschiedenis en je gebruikelijke dag te tonen. Als je een widget plaatst, kan de app ook op de achtergrond lezen om de widget actueel te houden.</string>
+    <string name="rationale_stays">Je stappen blijven op je telefoon. De app heeft geen internettoegang.</string>
+    <string name="privacy_policy">Privacybeleid</string>
+    <string name="approx_km">ca. %1$s km</string>
+    <string name="approx_mi">ca. %1$s mijl</string>
+    <string name="approx_min">ca. %1$s min</string>
+    <string name="approx_h_min">ca. %1$s u %2$s min</string>
+    <string name="approx_kcal">ca. %1$s kcal</string>
+    <string name="usual_not_yet">Na 7 dagen zie je hier je gebruikelijke dag.</string>
+    <string name="usual_hardly_any">Rond deze tijd heb je meestal nog nauwelijks stappen.</string>
+    <string name="usual_weekday">%1$s zit je rond deze tijd meestal op zo’n %2$s.</string>
+    <string name="usual_all_days">Rond deze tijd zit je meestal op zo’n %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>Op maandag</item>
+        <item>Op dinsdag</item>
+        <item>Op woensdag</item>
+        <item>Op donderdag</item>
+        <item>Op vrijdag</item>
+        <item>Op zaterdag</item>
+        <item>Op zondag</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s stap</item>
+        <item quantity="other">%1$s stappen</item>
+    </plurals>
+    <string name="back">Terug</string>
+    <string name="welcome_access">Geef toegang tot je stappen</string>
+    <string name="welcome_access_reason">clearsteps leest alleen je stappen. Ze blijven op je telefoon.</string>
+    <string name="welcome_height">Hoe lang ben je?</string>
+    <string name="welcome_height_reason">Met je lengte wordt de afstand geschat. Je kunt dit leeg laten.</string>
+    <string name="welcome_weight">Hoeveel weeg je?</string>
+    <string name="welcome_weight_reason">Met je gewicht worden de calorieën geschat. Je kunt dit leeg laten.</string>
+    <string name="welcome_goal">Je dagdoel</string>
+    <string name="welcome_goal_reason">Het aantal stappen dat je per dag wilt halen. Je kunt het later wijzigen of uitzetten.</string>
+    <string name="allow_access">Toegang geven</string>
+    <string name="access_granted">Toegang gegeven.</string>
+    <string name="next">Volgende</string>
+    <string name="done">Klaar</string>
+    <string name="height_cm">Lengte in cm</string>
+    <string name="height_ft">Voet</string>
+    <string name="height_in">Inch</string>
+    <string name="weight_kg">Gewicht in kg</string>
+    <string name="weight_lb">Gewicht in lb</string>
+    <string name="goal_steps">Stappen per dag</string>
+    <string name="height_error_cm">Vul een lengte in van 100 tot 250 cm.</string>
+    <string name="height_error_ft">Vul een lengte in van 3 ft 4 in tot 8 ft 2 in.</string>
+    <string name="weight_error_kg">Vul een gewicht in van 25 tot 300 kg.</string>
+    <string name="weight_error_lb">Vul een gewicht in van 56 tot 661 lb.</string>
+    <string name="goal_error">Vul een doel in van 500 tot 100.000 stappen.</string>
+    <string name="history">Geschiedenis</string>
+    <string name="settings">Instellingen</string>
+    <string name="help">Hulp</string>
+    <string name="allow">Toestaan</string>
+    <string name="not_now">Niet nu</string>
+    <string name="no_data_today">Vandaag nog geen gegevens</string>
+    <string name="last_seven_days">Laatste 7 dagen</string>
+    <string name="card_no_access">clearsteps mag je stappen niet lezen. Je geschiedenis blijft bewaard.</string>
+    <string name="card_old_android">Deze Android-versie telt zelf nog geen stappen. Installeer de systeemupdate die klaarstaat.</string>
+    <string name="card_widget">Om de widget actueel te houden, moet clearsteps je stappen op de achtergrond lezen.</string>
+    <string name="card_gap">Er lijken stappen te ontbreken.</string>
+    <string name="card_gap_action">Waarom?</string>
+    <string name="day_line">Verloop van de dag: %1$s.</string>
+    <string name="day_line_usual">Verloop van de dag: %1$s. Een gebruikelijke dag eindigt op zo’n %2$s.</string>
+    <string name="day_line_empty">Verloop van de dag: geen gegevens.</string>
+    <string name="day_without_data">%1$s, geen gegevens</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, doel gehaald</string>
+    <string name="day_missed">%1$s, doel niet gehaald</string>
+    <plurals name="steps_unit">
+        <item quantity="one">stap</item>
+        <item quantity="other">stappen</item>
+    </plurals>
+    <string name="previous_month">Vorige maand</string>
+    <string name="next_month">Volgende maand</string>
+    <string name="no_data_day">Geen gegevens voor deze dag</string>
+    <string name="missing_steps">Ontbreken er stappen?</string>
+    <string name="help_gaps">Hiaten in de laatste 7 dagen</string>
+    <string name="help_no_gaps">Geen hiaten gevonden.</string>
+    <string name="help_causes">Mogelijke oorzaken</string>
+    <string name="help_phone">Je had de telefoon niet bij je, hij stond uit of de batterij was leeg.</string>
+    <string name="help_update">Misschien telt je Android-versie zelf nog geen stappen. Installeer de systeemupdate die klaarstaat.</string>
+    <string name="help_watch">Misschien schrijft de app van je horloge of armband niet naar Health Connect. Controleer de instellingen van die app.</string>
+    <string name="open_health_connect">Health Connect openen</string>
+    <string name="gap_today">Vandaag van %1$s tot %2$s</string>
+    <string name="gap_yesterday">Gisteren van %1$s tot %2$s</string>
+    <string name="gap_day">%1$s van %2$s tot %3$s</string>
+    <string name="widget_as_of">Stand: %1$s</string>
+    <string name="widget_description">De stappen van vandaag en de laatste zeven dagen</string>
+    <string name="widget_preview_number">6.240</string>
+    <string name="widget_preview_label">stappen</string>
+    <string name="daily_goal">Dagdoel</string>
+    <string name="about_you">Over jou</string>
+    <string name="step_length_cm">Staplengte in cm</string>
+    <string name="step_length_in">Staplengte in inches</string>
+    <string name="step_length_hint">Laat de staplengte leeg om die uit je lengte te berekenen.</string>
+    <string name="step_error_cm">Vul een staplengte in van 30 tot 150 cm.</string>
+    <string name="step_error_in">Vul een staplengte in van 12 tot 59 inch.</string>
+    <string name="kilometres">Kilometers</string>
+    <string name="miles">Mijlen</string>
+    <string name="backup">Back-up en gegevens</string>
+    <string name="save_backup">Back-up opslaan</string>
+    <string name="read_backup">Back-up terugzetten</string>
+    <string name="delete_history">Geschiedenis verwijderen</string>
+    <string name="save_warning">Het bestand is niet versleuteld. Wie het opent, ziet je stappen, je lengte en je gewicht.</string>
+    <string name="read_warning">Dit vervangt je geschiedenis en je instellingen in clearsteps.</string>
+    <string name="delete_warning">De geschiedenis in clearsteps wordt verwijderd. Daarna worden de laatste 30 dagen opnieuw uit Health Connect gelezen. Wil je ook die verwijderen, doe dat dan eerst in Health Connect.</string>
+    <string name="save">Opslaan</string>
+    <string name="delete">Verwijderen</string>
+    <string name="cancel">Annuleren</string>
+    <string name="ok">OK</string>
+    <string name="replace">Vervangen</string>
+    <string name="permissions">Rechten</string>
+    <string name="steps_allowed">Stappen lezen: toegestaan</string>
+    <string name="steps_not_allowed">Stappen lezen: niet toegestaan</string>
+    <string name="background_allowed">Lezen op de achtergrond: toegestaan</string>
+    <string name="background_not_allowed">Lezen op de achtergrond: niet toegestaan. Alleen de widget heeft dit nodig.</string>
+    <string name="change_permissions">Wijzigen in Health Connect</string>
+    <string name="notice_saved">Back-up opgeslagen.</string>
+    <string name="notice_not_saved">Het bestand kon niet worden opgeslagen.</string>
+    <string name="notice_read">Back-up teruggezet.</string>
+    <string name="notice_too_new">Dit bestand komt uit een nieuwere versie van clearsteps. Werk eerst de app bij.</string>
+    <string name="notice_not_a_backup">Dit bestand is geen back-up van clearsteps.</string>
+    <string name="notice_not_read">Het bestand kon niet worden gelezen.</string>
+    <string name="delete_warning_no_access">De geschiedenis in clearsteps wordt verwijderd. clearsteps mag op dit moment geen stappen lezen, dus er wordt niets opnieuw ingelezen.</string>
+    <string name="notice_deleted_not_read">De geschiedenis is verwijderd. Er kon niets uit Health Connect worden gelezen.</string>
+</resources>

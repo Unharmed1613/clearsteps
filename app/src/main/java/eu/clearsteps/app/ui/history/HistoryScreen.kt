@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -35,6 +37,7 @@ import eu.clearsteps.app.ui.Wording
 import eu.clearsteps.app.ui.dayAndMonth
 import eu.clearsteps.app.ui.dayDescription
 import eu.clearsteps.app.ui.monthName
+import eu.clearsteps.app.ui.weekdayStyle
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -72,16 +75,21 @@ fun HistoryScreen(
         val leading = (month.atDay(1).dayOfWeek.value - weekStart.value + 7) % 7
         val cells = List(leading) { null } + (1..month.lengthOfMonth()).map(month::atDay)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                for (i in 0L..6L) {
-                    Text(
-                        weekStart.plus(i).getDisplayName(TextStyle.SHORT, locale),
-                        Modifier.weight(1f),
-                        style = MaterialTheme.typography.labelSmall,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        softWrap = false,
-                    )
+            BoxWithConstraints {
+                val names = weekdayStyle(locale, with(LocalDensity.current) { ((maxWidth - 4.dp * 6) / 7).roundToPx() })
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (i in 0L..6L) {
+                        val day = weekStart.plus(i)
+                        val spoken = day.getDisplayName(TextStyle.FULL, locale)
+                        Text(
+                            day.getDisplayName(names, locale),
+                            Modifier.weight(1f).semantics { contentDescription = spoken },
+                            style = MaterialTheme.typography.labelSmall,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
                 }
             }
             for (week in cells.chunked(7)) {

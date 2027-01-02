@@ -1,0 +1,128 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="rationale_title">clearsteps adımlarınızı neden okur?</string>
+    <string name="rationale_steps">clearsteps, bugünü, geçmişinizi ve tipik gününüzü göstermek için Health Connect’ten yalnızca adım sayınızı okur. Widget eklerseniz widget’ı güncel tutmak için arka planda da okuyabilir.</string>
+    <string name="rationale_stays">Adımlarınız telefonunuzda kalır. Uygulamanın internet erişimi yoktur.</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="approx_km">yakl. %1$s km</string>
+    <string name="approx_mi">yakl. %1$s mil</string>
+    <string name="approx_min">yakl. %1$s dk</string>
+    <string name="approx_h_min">yakl. %1$s sa %2$s dk</string>
+    <string name="approx_kcal">yakl. %1$s kcal</string>
+    <string name="usual_not_yet">Tipik gününüzü 7 gün sonra burada göreceksiniz.</string>
+    <string name="usual_hardly_any">Bu saate kadar genellikle pek adım atmamış olursunuz.</string>
+    <string name="usual_weekday" tools:ignore="Typos">%1$s bu saate kadar genellikle yaklaşık %2$s adım atmış olursunuz.</string>
+    <string name="usual_all_days" tools:ignore="Typos">Bu saate kadar genellikle yaklaşık %1$s adım atmış olursunuz.</string>
+    <string-array name="on_weekdays">
+        <item>Pazartesi günleri</item>
+        <item>Salı günleri</item>
+        <item>Çarşamba günleri</item>
+        <item>Perşembe günleri</item>
+        <item>Cuma günleri</item>
+        <item>Cumartesi günleri</item>
+        <item>Pazar günleri</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s adım</item>
+        <item quantity="other">%1$s adım</item>
+    </plurals>
+    <string name="back">Geri</string>
+    <string name="welcome_access">Adımlarınıza erişim izni verin</string>
+    <string name="welcome_access_reason">clearsteps yalnızca adımlarınızı okur. Adımlarınız telefonunuzda kalır.</string>
+    <string name="welcome_height">Boyunuz kaç?</string>
+    <string name="welcome_height_reason">Mesafe, boyunuza göre hesaplanır. Bunu boş bırakabilirsiniz.</string>
+    <string name="welcome_weight">Kilonuz kaç?</string>
+    <string name="welcome_weight_reason">Kaloriler, kilonuza göre hesaplanır. Bunu boş bırakabilirsiniz.</string>
+    <string name="welcome_goal">Günlük hedefiniz</string>
+    <string name="welcome_goal_reason">Bir günde ulaşmak istediğiniz adım sayısı. Daha sonra değiştirebilir veya kapatabilirsiniz.</string>
+    <string name="allow_access">Erişime izin ver</string>
+    <string name="access_granted">Erişim izni verildi.</string>
+    <string name="next">İleri</string>
+    <string name="done">Bitti</string>
+    <string name="height_cm">Boy (cm)</string>
+    <string name="height_ft">Fit</string>
+    <string name="height_in">İnç</string>
+    <string name="weight_kg">Kilo (kg)</string>
+    <string name="weight_lb">Kilo (lb)</string>
+    <string name="goal_steps">Günlük adım sayısı</string>
+    <string name="height_error_cm">100 ile 250 cm arasında bir boy girin.</string>
+    <string name="height_error_ft">3 ft 4 in ile 8 ft 2 in arasında bir boy girin.</string>
+    <string name="weight_error_kg">25 ile 300 kg arasında bir kilo girin.</string>
+    <string name="weight_error_lb">56 ile 661 lb arasında bir kilo girin.</string>
+    <string name="goal_error">500 ile 100.000 adım arasında bir hedef girin.</string>
+    <string name="history">Geçmiş</string>
+    <string name="settings">Ayarlar</string>
+    <string name="help">Yardım</string>
+    <string name="allow">İzin ver</string>
+    <string name="not_now">Şimdi değil</string>
+    <string name="no_data_today">Bugün henüz veri yok</string>
+    <string name="last_seven_days">Son 7 gün</string>
+    <string name="card_no_access">clearsteps uygulamasının adımlarınızı okuma izni yok. Geçmişiniz korunur.</string>
+    <string name="card_old_android">Bu Android sürümü henüz adımları kendisi saymıyor. Bekleyen sistem güncellemesini yükleyin.</string>
+    <string name="card_widget">Widget’ın güncel kalması için clearsteps uygulamasının adımlarınızı arka planda okuması gerekir.</string>
+    <string name="card_gap">Bazı adımlar eksik görünüyor.</string>
+    <string name="card_gap_action">Neden?</string>
+    <string name="day_line">Günün seyri: %1$s.</string>
+    <string name="day_line_usual">Günün seyri: %1$s. Tipik bir günün sonunda: yaklaşık %2$s.</string>
+    <string name="day_line_empty">Günün seyri: veri yok.</string>
+    <string name="day_without_data">%1$s, veri yok</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, hedefe ulaşıldı</string>
+    <string name="day_missed">%1$s, hedefe ulaşılmadı</string>
+    <plurals name="steps_unit">
+        <item quantity="one">adım</item>
+        <item quantity="other">adım</item>
+    </plurals>
+    <string name="previous_month">Önceki ay</string>
+    <string name="next_month">Sonraki ay</string>
+    <string name="no_data_day">Bu gün için veri yok</string>
+    <string name="missing_steps">Eksik adım mı var?</string>
+    <string name="help_gaps">Son 7 gündeki boşluklar</string>
+    <string name="help_no_gaps">Boşluk bulunamadı.</string>
+    <string name="help_causes">Olası nedenler</string>
+    <string name="help_phone">Telefon yanınızda değildi, kapalıydı veya pili bitmişti.</string>
+    <string name="help_update">Android sürümünüz henüz adımları kendisi saymıyor olabilir. Bekleyen sistem güncellemesini yükleyin.</string>
+    <string name="help_watch">Saatinizin veya bilekliğinizin uygulaması Health Connect’e veri yazmıyor olabilir. Uygulamanın ayarlarını kontrol edin.</string>
+    <string name="open_health_connect">Health Connect’i aç</string>
+    <string name="gap_today">Bugün, %1$s – %2$s</string>
+    <string name="gap_yesterday">Dün, %1$s – %2$s</string>
+    <string name="gap_day">%1$s, %2$s – %3$s</string>
+    <string name="widget_as_of">%1$s itibarıyla</string>
+    <string name="widget_description">Bugünün adımları ve son yedi gün</string>
+    <string name="widget_preview_number">6.240</string>
+    <string name="widget_preview_label">adım</string>
+    <string name="daily_goal">Günlük hedef</string>
+    <string name="about_you">Hakkınızda</string>
+    <string name="step_length_cm">Adım uzunluğu (cm)</string>
+    <string name="step_length_in">Adım uzunluğu (inç)</string>
+    <string name="step_length_hint">Adım uzunluğunu boş bırakırsanız boyunuza göre hesaplanır.</string>
+    <string name="step_error_cm">30 ile 150 cm arasında bir adım uzunluğu girin.</string>
+    <string name="step_error_in">12 ile 59 inç arasında bir adım uzunluğu girin.</string>
+    <string name="kilometres">Kilometre</string>
+    <string name="miles">Mil</string>
+    <string name="backup">Yedekleme ve veriler</string>
+    <string name="save_backup">Yedek dosyası kaydet</string>
+    <string name="read_backup">Yedek dosyasını geri yükle</string>
+    <string name="delete_history">Geçmişi sil</string>
+    <string name="save_warning">Dosya şifrelenmez. Dosyayı açan herkes adımlarınızı, boyunuzu ve kilonuzu görür.</string>
+    <string name="read_warning">Bu işlem, clearsteps uygulamasındaki geçmişinizin ve ayarlarınızın yerini alır.</string>
+    <string name="delete_warning">clearsteps uygulamasındaki geçmiş silinecek. Ardından son 30 gün Health Connect’ten yeniden okunur. Bu günleri de silmek istiyorsanız önce Health Connect’te silin.</string>
+    <string name="save">Kaydet</string>
+    <string name="delete">Sil</string>
+    <string name="cancel">İptal</string>
+    <string name="ok">Tamam</string>
+    <string name="replace">Değiştir</string>
+    <string name="permissions">İzinler</string>
+    <string name="steps_allowed">Adımları okuma: izin verildi</string>
+    <string name="steps_not_allowed">Adımları okuma: izin verilmedi</string>
+    <string name="background_allowed">Arka planda okuma: izin verildi</string>
+    <string name="background_not_allowed">Arka planda okuma: izin verilmedi. Yalnızca widget için gerekir.</string>
+    <string name="change_permissions">Health Connect’te değiştir</string>
+    <string name="notice_saved">Yedek dosyası kaydedildi.</string>
+    <string name="notice_not_saved">Dosya kaydedilemedi.</string>
+    <string name="notice_read">Yedek dosyası geri yüklendi.</string>
+    <string name="notice_too_new">Bu dosya daha yeni bir clearsteps sürümünden. Önce uygulamayı güncelleyin.</string>
+    <string name="notice_not_a_backup">Bu dosya bir clearsteps yedek dosyası değil.</string>
+    <string name="notice_not_read">Dosya okunamadı.</string>
+    <string name="delete_warning_no_access">clearsteps uygulamasındaki geçmiş silinecek. clearsteps şu anda adımları okuyamadığı için hiçbir şey yeniden okunmaz.</string>
+    <string name="notice_deleted_not_read">Geçmiş silindi. Health Connect’ten hiçbir şey okunamadı.</string>
+</resources>

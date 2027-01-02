@@ -1,0 +1,136 @@
+<resources>
+    <string name="rationale_title">لماذا يقرأ clearsteps خطواتك</string>
+    <string name="rationale_steps">لا يقرأ clearsteps من Health Connect سوى عدد خطواتك، ليعرض خطوات اليوم وسجلّك ويومك المعتاد. وإذا أضفت الأداة إلى شاشتك، فيمكنه القراءة في الخلفية أيضًا لتبقى الأداة محدّثة.</string>
+    <string name="rationale_stays">تبقى خطواتك على هاتفك. لا يمكن للتطبيق الوصول إلى الإنترنت.</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="approx_km">نحو %1$s كم</string>
+    <string name="approx_mi">نحو %1$s ميل</string>
+    <string name="approx_min">نحو %1$s د</string>
+    <string name="approx_h_min">نحو %1$s س %2$s د</string>
+    <string name="approx_kcal">نحو %1$s سعرة</string>
+    <string name="usual_not_yet">بعد 7 أيام سترى هنا يومك المعتاد.</string>
+    <string name="usual_hardly_any">عادةً لا تكاد توجد لديك خطوات حتى هذا الوقت.</string>
+    <string name="usual_weekday">%1$s تبلغ خطواتك عادةً نحو %2$s بحلول هذا الوقت.</string>
+    <string name="usual_all_days">تبلغ خطواتك عادةً نحو %1$s بحلول هذا الوقت.</string>
+    <string-array name="on_weekdays">
+        <item>في أيام الاثنين</item>
+        <item>في أيام الثلاثاء</item>
+        <item>في أيام الأربعاء</item>
+        <item>في أيام الخميس</item>
+        <item>في أيام الجمعة</item>
+        <item>في أيام السبت</item>
+        <item>في أيام الأحد</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="zero">%1$s خطوة</item>
+        <item quantity="one">%1$s خطوة</item>
+        <item quantity="two">%1$s خطوة</item>
+        <item quantity="few">%1$s خطوات</item>
+        <item quantity="many">%1$s خطوة</item>
+        <item quantity="other">%1$s خطوة</item>
+    </plurals>
+    <string name="back">رجوع</string>
+    <string name="welcome_access">السماح بقراءة خطواتك</string>
+    <string name="welcome_access_reason">لا يقرأ clearsteps سوى خطواتك، وهي تبقى على هاتفك.</string>
+    <string name="welcome_height">كم يبلغ طولك؟</string>
+    <string name="welcome_height_reason">تُحسب المسافة من طولك. يمكنك ترك هذا الحقل فارغًا.</string>
+    <string name="welcome_weight">كم يبلغ وزنك؟</string>
+    <string name="welcome_weight_reason">تُحسب السعرات من وزنك. يمكنك ترك هذا الحقل فارغًا.</string>
+    <string name="welcome_goal">هدفك اليومي</string>
+    <string name="welcome_goal_reason">عدد الخطوات الذي تريد بلوغه كل يوم. يمكنك تغييره أو إيقافه لاحقًا.</string>
+    <string name="allow_access">السماح بالوصول</string>
+    <string name="access_granted">تمّ السماح بالوصول.</string>
+    <string name="next">التالي</string>
+    <string name="done">تمّ</string>
+    <string name="height_cm">الطول بالسنتيمتر</string>
+    <string name="height_ft">قدم</string>
+    <string name="height_in">بوصة</string>
+    <string name="weight_kg">الوزن بالكيلوغرام</string>
+    <string name="weight_lb">الوزن بالرطل</string>
+    <string name="goal_steps">الخطوات في اليوم</string>
+    <string name="height_error_cm">أدخل طولًا بين 100 و250 سم.</string>
+    <string name="height_error_ft">أدخل طولًا من 3 أقدام و4 بوصات إلى 8 أقدام وبوصتين.</string>
+    <string name="weight_error_kg">أدخل وزنًا بين 25 و300 كغ.</string>
+    <string name="weight_error_lb">أدخل وزنًا بين 56 و661 رطلًا.</string>
+    <string name="goal_error">أدخل هدفًا بين 500 و100,000 خطوة.</string>
+    <string name="history">السجلّ</string>
+    <string name="settings">الإعدادات</string>
+    <string name="help">المساعدة</string>
+    <string name="allow">سماح</string>
+    <string name="not_now">ليس الآن</string>
+    <string name="no_data_today">لا بيانات لليوم بعد</string>
+    <string name="last_seven_days">آخر 7 أيام</string>
+    <string name="card_no_access">ليس لدى clearsteps إذن لقراءة خطواتك. يبقى سجلّك محفوظًا.</string>
+    <string name="card_old_android">إصدار Android هذا لا يعدّ الخطوات بنفسه بعد. ثبّت تحديث النظام المتوفر.</string>
+    <string name="card_widget">لتبقى الأداة محدّثة، يحتاج clearsteps إلى قراءة خطواتك في الخلفية.</string>
+    <string name="card_gap">يبدو أن بعض الخطوات مفقودة.</string>
+    <string name="card_gap_action">لماذا؟</string>
+    <string name="day_line">مسار اليوم: %1$s.</string>
+    <string name="day_line_usual">مسار اليوم: %1$s. ينتهي اليوم المعتاد عند نحو %2$s.</string>
+    <string name="day_line_empty">مسار اليوم: لا بيانات.</string>
+    <string name="day_without_data">%1$s، لا بيانات</string>
+    <string name="day_with_steps">%1$s، %2$s</string>
+    <string name="day_reached">%1$s، تحقّق الهدف</string>
+    <string name="day_missed">%1$s، لم يتحقّق الهدف</string>
+    <plurals name="steps_unit">
+        <item quantity="zero">خطوة</item>
+        <item quantity="one">خطوة</item>
+        <item quantity="two">خطوة</item>
+        <item quantity="few">خطوات</item>
+        <item quantity="many">خطوة</item>
+        <item quantity="other">خطوة</item>
+    </plurals>
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="no_data_day">لا بيانات لهذا اليوم</string>
+    <string name="missing_steps">هل هناك خطوات مفقودة؟</string>
+    <string name="help_gaps">الفجوات في آخر 7 أيام</string>
+    <string name="help_no_gaps">لم يُعثر على فجوات.</string>
+    <string name="help_causes">أسباب محتملة</string>
+    <string name="help_phone">لم يكن الهاتف معك، أو كان مطفأً، أو نفدت بطاريته.</string>
+    <string name="help_update">ربما لا يعدّ إصدار Android لديك الخطوات بنفسه بعد. ثبّت تحديث النظام المتوفر.</string>
+    <string name="help_watch">ربما لا يكتب تطبيق ساعتك أو سوارك في Health Connect. تحقّق من إعداداته.</string>
+    <string name="open_health_connect">فتح Health Connect</string>
+    <string name="gap_today">اليوم من %1$s إلى %2$s</string>
+    <string name="gap_yesterday">أمس من %1$s إلى %2$s</string>
+    <string name="gap_day">%1$s، من %2$s إلى %3$s</string>
+    <string name="widget_as_of">حتى %1$s</string>
+    <string name="widget_description">خطوات اليوم وآخر سبعة أيام</string>
+    <string name="widget_preview_number">6,240</string>
+    <string name="widget_preview_label">خطوة</string>
+    <string name="daily_goal">الهدف اليومي</string>
+    <string name="about_you">عنك</string>
+    <string name="step_length_cm">طول الخطوة بالسنتيمتر</string>
+    <string name="step_length_in">طول الخطوة بالبوصة</string>
+    <string name="step_length_hint">اترك طول الخطوة فارغًا ليُحسب من طولك.</string>
+    <string name="step_error_cm">أدخل طول خطوة بين 30 و150 سم.</string>
+    <string name="step_error_in">أدخل طول خطوة بين 12 و59 بوصة.</string>
+    <string name="kilometres">كيلومتر</string>
+    <string name="miles">ميل</string>
+    <string name="backup">النسخ الاحتياطي والبيانات</string>
+    <string name="save_backup">حفظ ملف النسخة الاحتياطية</string>
+    <string name="read_backup">استعادة ملف النسخة الاحتياطية</string>
+    <string name="delete_history">حذف السجلّ</string>
+    <string name="save_warning">الملف غير مشفّر. كل من يفتحه يرى خطواتك وطولك ووزنك.</string>
+    <string name="read_warning">سيحلّ هذا محل سجلّك وإعداداتك في clearsteps.</string>
+    <string name="delete_warning">سيُحذف السجلّ في clearsteps. بعد ذلك تُقرأ آخر 30 يومًا من جديد من Health Connect. لحذفها أيضًا، احذفها أولًا في Health Connect.</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="cancel">إلغاء</string>
+    <string name="ok">حسنًا</string>
+    <string name="replace">استبدال</string>
+    <string name="permissions">الأذونات</string>
+    <string name="steps_allowed">قراءة الخطوات: مسموح بها</string>
+    <string name="steps_not_allowed">قراءة الخطوات: غير مسموح بها</string>
+    <string name="background_allowed">القراءة في الخلفية: مسموح بها</string>
+    <string name="background_not_allowed">القراءة في الخلفية: غير مسموح بها. لا تحتاج إليها سوى الأداة.</string>
+    <string name="change_permissions">التغيير في Health Connect</string>
+    <string name="notice_saved">تمّ حفظ ملف النسخة الاحتياطية.</string>
+    <string name="notice_not_saved">تعذّر حفظ الملف.</string>
+    <string name="notice_read">تمّت استعادة ملف النسخة الاحتياطية.</string>
+    <string name="notice_too_new">هذا الملف من إصدار أحدث من clearsteps. حدّث التطبيق أولًا.</string>
+    <string name="notice_not_a_backup">هذا الملف ليس نسخة احتياطية من clearsteps.</string>
+    <string name="notice_not_read">تعذّرت قراءة الملف.</string>
+    <string name="delete_warning_no_access">سيُحذف السجلّ في clearsteps. ليس لدى clearsteps حاليًا إذن لقراءة الخطوات، لذلك لن يُقرأ شيء من جديد.</string>
+    <string name="notice_deleted_not_read">تمّ حذف السجلّ. تعذّرت قراءة أي بيانات من Health Connect.</string>
+</resources>

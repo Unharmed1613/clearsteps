@@ -1,0 +1,126 @@
+<resources>
+    <string name="rationale_title">Mengapa clearsteps membaca langkah Anda</string>
+    <string name="rationale_steps">clearsteps hanya membaca jumlah langkah Anda dari Health Connect, untuk menampilkan hari ini, riwayat, dan pola harian Anda. Jika Anda memasang widget, aplikasi juga dapat membaca di latar belakang agar widget tetap terbaru.</string>
+    <string name="rationale_stays">Langkah Anda tetap di ponsel. Aplikasi ini tidak memiliki akses internet.</string>
+    <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="approx_km">sekitar %1$s km</string>
+    <string name="approx_mi">sekitar %1$s mil</string>
+    <string name="approx_min">sekitar %1$s mnt</string>
+    <string name="approx_h_min">sekitar %1$s jam %2$s mnt</string>
+    <string name="approx_kcal">sekitar %1$s kkal</string>
+    <string name="usual_not_yet">Setelah 7 hari, pola harian Anda akan muncul di sini.</string>
+    <string name="usual_hardly_any">Pada jam ini langkah Anda biasanya masih sangat sedikit.</string>
+    <string name="usual_weekday">%1$s, pada jam ini Anda biasanya sudah mencapai sekitar %2$s.</string>
+    <string name="usual_all_days">Pada jam ini Anda biasanya sudah mencapai sekitar %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>Setiap Senin</item>
+        <item>Setiap Selasa</item>
+        <item>Setiap Rabu</item>
+        <item>Setiap Kamis</item>
+        <item>Setiap Jumat</item>
+        <item>Setiap Sabtu</item>
+        <item>Setiap Minggu</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="other">%1$s langkah</item>
+    </plurals>
+    <string name="back">Kembali</string>
+    <string name="welcome_access">Izinkan akses ke langkah Anda</string>
+    <string name="welcome_access_reason">clearsteps hanya membaca langkah Anda. Datanya tetap di ponsel.</string>
+    <string name="welcome_height">Berapa tinggi badan Anda?</string>
+    <string name="welcome_height_reason">Tinggi badan dipakai untuk memperkirakan jarak. Boleh dikosongkan.</string>
+    <string name="welcome_weight">Berapa berat badan Anda?</string>
+    <string name="welcome_weight_reason">Berat badan dipakai untuk memperkirakan kalori. Boleh dikosongkan.</string>
+    <string name="welcome_goal">Target harian Anda</string>
+    <string name="welcome_goal_reason">Jumlah langkah yang ingin Anda capai per hari. Anda dapat mengubah atau menonaktifkannya nanti.</string>
+    <string name="allow_access">Izinkan akses</string>
+    <string name="access_granted">Akses diizinkan.</string>
+    <string name="next">Lanjut</string>
+    <string name="done">Selesai</string>
+    <string name="height_cm">Tinggi badan dalam cm</string>
+    <string name="height_ft">Kaki</string>
+    <string name="height_in">Inci</string>
+    <string name="weight_kg">Berat badan dalam kg</string>
+    <string name="weight_lb">Berat badan dalam lb</string>
+    <string name="goal_steps">Langkah per hari</string>
+    <string name="height_error_cm">Masukkan tinggi badan dari 100 hingga 250 cm.</string>
+    <string name="height_error_ft">Masukkan tinggi badan dari 3 ft 4 in hingga 8 ft 2 in.</string>
+    <string name="weight_error_kg">Masukkan berat badan dari 25 hingga 300 kg.</string>
+    <string name="weight_error_lb">Masukkan berat badan dari 56 hingga 661 lb.</string>
+    <string name="goal_error">Masukkan target dari 500 hingga 100.000 langkah.</string>
+    <string name="history">Riwayat</string>
+    <string name="settings">Setelan</string>
+    <string name="help">Bantuan</string>
+    <string name="allow">Izinkan</string>
+    <string name="not_now">Nanti saja</string>
+    <string name="no_data_today">Belum ada data hari ini</string>
+    <string name="last_seven_days">7 hari terakhir</string>
+    <string name="card_no_access">clearsteps tidak diizinkan membaca langkah Anda. Riwayat Anda tetap tersimpan.</string>
+    <string name="card_old_android">Versi Android ini belum menghitung langkah sendiri. Pasang update sistem yang tersedia.</string>
+    <string name="card_widget">Agar widget tetap terbaru, clearsteps perlu membaca langkah Anda di latar belakang.</string>
+    <string name="card_gap">Sepertinya ada langkah yang tidak tercatat.</string>
+    <string name="card_gap_action">Mengapa?</string>
+    <string name="day_line">Langkah sepanjang hari: %1$s.</string>
+    <string name="day_line_usual">Langkah sepanjang hari: %1$s. Pola harian Anda biasanya berakhir di sekitar %2$s.</string>
+    <string name="day_line_empty">Langkah sepanjang hari: tidak ada data.</string>
+    <string name="day_without_data">%1$s, tidak ada data</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, target tercapai</string>
+    <string name="day_missed">%1$s, target tidak tercapai</string>
+    <plurals name="steps_unit">
+        <item quantity="other">langkah</item>
+    </plurals>
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan berikutnya</string>
+    <string name="no_data_day">Tidak ada data untuk tanggal ini</string>
+    <string name="missing_steps">Ada langkah yang hilang?</string>
+    <string name="help_gaps">Celah data dalam 7 hari terakhir</string>
+    <string name="help_no_gaps">Tidak ditemukan celah data.</string>
+    <string name="help_causes">Kemungkinan penyebab</string>
+    <string name="help_phone">Ponsel tidak Anda bawa, sedang mati, atau baterainya habis.</string>
+    <string name="help_update">Versi Android Anda mungkin belum menghitung langkah sendiri. Pasang update sistem yang tersedia.</string>
+    <string name="help_watch">Aplikasi jam tangan atau gelang Anda mungkin tidak menulis ke Health Connect. Periksa setelannya.</string>
+    <string name="open_health_connect">Buka Health Connect</string>
+    <string name="gap_today">Hari ini dari %1$s sampai %2$s</string>
+    <string name="gap_yesterday">Kemarin dari %1$s sampai %2$s</string>
+    <string name="gap_day">%1$s dari %2$s sampai %3$s</string>
+    <string name="widget_as_of">Per %1$s</string>
+    <string name="widget_description">Langkah hari ini dan tujuh hari terakhir</string>
+    <string name="widget_preview_number">6.240</string>
+    <string name="widget_preview_label">langkah</string>
+    <string name="daily_goal">Target harian</string>
+    <string name="about_you">Tentang Anda</string>
+    <string name="step_length_cm">Panjang langkah dalam cm</string>
+    <string name="step_length_in">Panjang langkah dalam inci</string>
+    <string name="step_length_hint">Kosongkan panjang langkah agar dihitung dari tinggi badan Anda.</string>
+    <string name="step_error_cm">Masukkan panjang langkah dari 30 hingga 150 cm.</string>
+    <string name="step_error_in">Masukkan panjang langkah dari 12 hingga 59 inci.</string>
+    <string name="kilometres">Kilometer</string>
+    <string name="miles">Mil</string>
+    <string name="backup">Cadangan dan data</string>
+    <string name="save_backup">Simpan cadangan</string>
+    <string name="read_backup">Pulihkan cadangan</string>
+    <string name="delete_history">Hapus riwayat</string>
+    <string name="save_warning">File ini tidak dienkripsi. Siapa pun yang membukanya dapat melihat langkah, tinggi badan, dan berat badan Anda.</string>
+    <string name="read_warning">Riwayat dan setelan Anda di clearsteps akan diganti.</string>
+    <string name="delete_warning">Riwayat di clearsteps akan dihapus. Setelah itu, 30 hari terakhir dibaca lagi dari Health Connect. Untuk menghapusnya juga, hapus dulu di Health Connect.</string>
+    <string name="save">Simpan</string>
+    <string name="delete">Hapus</string>
+    <string name="cancel">Batal</string>
+    <string name="ok">Oke</string>
+    <string name="replace">Ganti</string>
+    <string name="permissions">Izin</string>
+    <string name="steps_allowed">Membaca langkah: diizinkan</string>
+    <string name="steps_not_allowed">Membaca langkah: tidak diizinkan</string>
+    <string name="background_allowed">Membaca di latar belakang: diizinkan</string>
+    <string name="background_not_allowed">Membaca di latar belakang: tidak diizinkan. Hanya widget yang memerlukannya.</string>
+    <string name="change_permissions">Ubah di Health Connect</string>
+    <string name="notice_saved">Cadangan tersimpan.</string>
+    <string name="notice_not_saved">File tidak dapat disimpan.</string>
+    <string name="notice_read">Cadangan dipulihkan.</string>
+    <string name="notice_too_new">File ini berasal dari versi clearsteps yang lebih baru. Perbarui aplikasi terlebih dahulu.</string>
+    <string name="notice_not_a_backup">File ini bukan cadangan clearsteps.</string>
+    <string name="notice_not_read">File tidak dapat dibaca.</string>
+    <string name="delete_warning_no_access">Riwayat di clearsteps akan dihapus. Saat ini clearsteps tidak diizinkan membaca langkah, jadi tidak ada yang dibaca kembali.</string>
+    <string name="notice_deleted_not_read">Riwayat telah dihapus. Tidak ada yang dapat dibaca dari Health Connect.</string>
+</resources>

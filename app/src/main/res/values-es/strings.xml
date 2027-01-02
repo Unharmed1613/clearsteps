@@ -1,0 +1,130 @@
+<resources>
+    <string name="rationale_title">Por qué clearsteps lee tus pasos</string>
+    <string name="rationale_steps">clearsteps solo lee tus pasos de Health Connect para mostrarte el día de hoy, tu historial y tu día habitual. Si añades un widget, también puede leerlos en segundo plano para mantenerlo actualizado.</string>
+    <string name="rationale_stays">Tus pasos se quedan en tu teléfono. La app no tiene acceso a Internet.</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="approx_km">aprox. %1$s km</string>
+    <string name="approx_mi">aprox. %1$s mi</string>
+    <string name="approx_min">aprox. %1$s min</string>
+    <string name="approx_h_min">aprox. %1$s h %2$s min</string>
+    <string name="approx_kcal">aprox. %1$s kcal</string>
+    <string name="usual_not_yet">Después de 7 días verás aquí tu día habitual.</string>
+    <string name="usual_hardly_any">A esta hora apenas sueles llevar pasos.</string>
+    <string name="usual_weekday">%1$s sueles llevar unos %2$s a esta hora.</string>
+    <string name="usual_all_days">A esta hora sueles llevar unos %1$s.</string>
+    <string-array name="on_weekdays">
+        <item>Los lunes</item>
+        <item>Los martes</item>
+        <item>Los miércoles</item>
+        <item>Los jueves</item>
+        <item>Los viernes</item>
+        <item>Los sábados</item>
+        <item>Los domingos</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s paso</item>
+        <item quantity="many">%1$s pasos</item>
+        <item quantity="other">%1$s pasos</item>
+    </plurals>
+    <string name="back">Atrás</string>
+    <string name="welcome_access">Permite el acceso a tus pasos</string>
+    <string name="welcome_access_reason">clearsteps solo lee tus pasos. Se quedan en tu teléfono.</string>
+    <string name="welcome_height">¿Cuánto mides?</string>
+    <string name="welcome_height_reason">Con tu estatura se calcula la distancia. Puedes dejarlo en blanco.</string>
+    <string name="welcome_weight">¿Cuánto pesas?</string>
+    <string name="welcome_weight_reason">Con tu peso se calculan las calorías. Puedes dejarlo en blanco.</string>
+    <string name="welcome_goal">Tu objetivo diario</string>
+    <string name="welcome_goal_reason">Los pasos que quieres dar al día. Más adelante puedes cambiarlo o desactivarlo.</string>
+    <string name="allow_access">Permitir acceso</string>
+    <string name="access_granted">Acceso permitido.</string>
+    <string name="next">Siguiente</string>
+    <string name="done">Listo</string>
+    <string name="height_cm">Estatura en cm</string>
+    <string name="height_ft">Pies</string>
+    <string name="height_in">Pulgadas</string>
+    <string name="weight_kg">Peso en kg</string>
+    <string name="weight_lb">Peso en lb</string>
+    <string name="goal_steps">Pasos al día</string>
+    <string name="height_error_cm">Introduce una estatura de 100 a 250 cm.</string>
+    <string name="height_error_ft">Introduce una estatura de 3 ft 4 in a 8 ft 2 in.</string>
+    <string name="weight_error_kg">Introduce un peso de 25 a 300 kg.</string>
+    <string name="weight_error_lb">Introduce un peso de 56 a 661 lb.</string>
+    <string name="goal_error">Introduce un objetivo de 500 a 100.000 pasos.</string>
+    <string name="history">Historial</string>
+    <string name="settings">Ajustes</string>
+    <string name="help">Ayuda</string>
+    <string name="allow">Permitir</string>
+    <string name="not_now">Ahora no</string>
+    <string name="no_data_today">Hoy todavía no hay datos</string>
+    <string name="last_seven_days">Últimos 7 días</string>
+    <string name="card_no_access">clearsteps no tiene permiso para leer tus pasos. Tu historial se conserva.</string>
+    <string name="card_old_android">Esta versión de Android todavía no cuenta los pasos por sí sola. Instala la actualización del sistema pendiente.</string>
+    <string name="card_widget">Para mantener el widget actualizado, clearsteps tiene que leer tus pasos en segundo plano.</string>
+    <string name="card_gap">Parece que faltan pasos.</string>
+    <string name="card_gap_action">¿Por qué?</string>
+    <string name="day_line">Evolución del día: %1$s.</string>
+    <string name="day_line_usual">Evolución del día: %1$s. Un día habitual termina con unos %2$s.</string>
+    <string name="day_line_empty">Evolución del día: sin datos.</string>
+    <string name="day_without_data">%1$s, sin datos</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, objetivo alcanzado</string>
+    <string name="day_missed">%1$s, objetivo no alcanzado</string>
+    <plurals name="steps_unit">
+        <item quantity="one">paso</item>
+        <item quantity="many">pasos</item>
+        <item quantity="other">pasos</item>
+    </plurals>
+    <string name="previous_month">Mes anterior</string>
+    <string name="next_month">Mes siguiente</string>
+    <string name="no_data_day">No hay datos de este día</string>
+    <string name="missing_steps">¿Faltan pasos?</string>
+    <string name="help_gaps">Huecos en los últimos 7 días</string>
+    <string name="help_no_gaps">No se han encontrado huecos.</string>
+    <string name="help_causes">Posibles causas</string>
+    <string name="help_phone">No llevabas el teléfono contigo, estaba apagado o sin batería.</string>
+    <string name="help_update">Puede que tu versión de Android todavía no cuente los pasos por sí sola. Instala la actualización del sistema pendiente.</string>
+    <string name="help_watch">Puede que la app de tu reloj o pulsera no escriba en Health Connect. Comprueba sus ajustes.</string>
+    <string name="open_health_connect">Abrir Health Connect</string>
+    <string name="gap_today">Hoy, de %1$s a %2$s</string>
+    <string name="gap_yesterday">Ayer, de %1$s a %2$s</string>
+    <string name="gap_day">%1$s, de %2$s a %3$s</string>
+    <string name="widget_as_of">Datos: %1$s</string>
+    <string name="widget_description">Los pasos de hoy y los últimos siete días</string>
+    <string name="widget_preview_number">6.240</string>
+    <string name="widget_preview_label">pasos</string>
+    <string name="daily_goal">Objetivo diario</string>
+    <string name="about_you">Sobre ti</string>
+    <string name="step_length_cm">Longitud del paso en cm</string>
+    <string name="step_length_in">Longitud del paso en pulgadas</string>
+    <string name="step_length_hint">Si dejas vacía la longitud del paso, se calcula a partir de tu estatura.</string>
+    <string name="step_error_cm">Introduce una longitud del paso de 30 a 150 cm.</string>
+    <string name="step_error_in">Introduce una longitud del paso de 12 a 59 pulgadas.</string>
+    <string name="kilometres">Kilómetros</string>
+    <string name="miles">Millas</string>
+    <string name="backup">Copia de seguridad y datos</string>
+    <string name="save_backup">Guardar copia de seguridad</string>
+    <string name="read_backup">Restaurar copia de seguridad</string>
+    <string name="delete_history">Eliminar historial</string>
+    <string name="save_warning">El archivo no está cifrado. Quien lo abra verá tus pasos, tu estatura y tu peso.</string>
+    <string name="read_warning">Esto sustituye tu historial y tus ajustes en clearsteps.</string>
+    <string name="delete_warning">Se eliminará el historial de clearsteps. Después se volverán a leer los últimos 30 días de Health Connect. Si también quieres eliminar esos días, elimínalos antes en Health Connect.</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">Aceptar</string>
+    <string name="replace">Sustituir</string>
+    <string name="permissions">Permisos</string>
+    <string name="steps_allowed">Leer pasos: permitido</string>
+    <string name="steps_not_allowed">Leer pasos: no permitido</string>
+    <string name="background_allowed">Leer en segundo plano: permitido</string>
+    <string name="background_not_allowed">Leer en segundo plano: no permitido. Solo lo necesita el widget.</string>
+    <string name="change_permissions">Cambiar en Health Connect</string>
+    <string name="notice_saved">Copia de seguridad guardada.</string>
+    <string name="notice_not_saved">No se ha podido guardar el archivo.</string>
+    <string name="notice_read">Copia de seguridad restaurada.</string>
+    <string name="notice_too_new">Este archivo es de una versión más reciente de clearsteps. Actualiza primero la app.</string>
+    <string name="notice_not_a_backup">Este archivo no es una copia de seguridad de clearsteps.</string>
+    <string name="notice_not_read">No se ha podido leer el archivo.</string>
+    <string name="delete_warning_no_access">Se eliminará el historial de clearsteps. Ahora mismo clearsteps no tiene permiso para leer pasos, así que no se recuperará nada.</string>
+    <string name="notice_deleted_not_read">Se ha eliminado el historial. No se ha podido leer nada de Health Connect.</string>
+</resources>

@@ -1,0 +1,132 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="rationale_title">Zakaj clearsteps bere tvoje korake</string>
+    <string name="rationale_steps">clearsteps iz Health Connecta bere samo število korakov, da pokaže današnji dan, zgodovino in tvoj običajni dan. Če dodaš pripomoček, lahko bere tudi v ozadju, da pripomoček ostane posodobljen.</string>
+    <string name="rationale_stays">Tvoji koraki ostanejo na telefonu. Aplikacija nima dostopa do interneta.</string>
+    <string name="privacy_policy">Pravilnik o zasebnosti</string>
+    <string name="approx_km">pribl. %1$s km</string>
+    <string name="approx_mi">pribl. %1$s mi</string>
+    <string name="approx_min">pribl. %1$s min</string>
+    <string name="approx_h_min">pribl. %1$s h %2$s min</string>
+    <string name="approx_kcal">pribl. %1$s kcal</string>
+    <string name="usual_not_yet">Po 7 dneh bo tukaj prikazan tvoj običajni dan.</string>
+    <string name="usual_hardly_any">Do te ure imaš običajno komaj kaj korakov.</string>
+    <string name="usual_weekday">%1$s imaš do te ure običajno približno %2$s korakov.</string>
+    <string name="usual_all_days">Do te ure imaš običajno približno %1$s korakov.</string>
+    <string-array name="on_weekdays">
+        <item>Ob ponedeljkih</item>
+        <item>Ob torkih</item>
+        <item>Ob sredah</item>
+        <item>Ob četrtkih</item>
+        <item>Ob petkih</item>
+        <item>Ob sobotah</item>
+        <item>Ob nedeljah</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="one">%1$s korak</item>
+        <item quantity="two">%1$s koraka</item>
+        <item quantity="few">%1$s koraki</item>
+        <item quantity="other">%1$s korakov</item>
+    </plurals>
+    <string name="back">Nazaj</string>
+    <string name="welcome_access">Dovoli dostop do korakov</string>
+    <string name="welcome_access_reason">clearsteps bere samo tvoje korake. Ostanejo na tvojem telefonu.</string>
+    <string name="welcome_height">Kakšna je tvoja višina?</string>
+    <string name="welcome_height_reason">Iz višine se izračuna razdalja. Ta podatek lahko izpustiš.</string>
+    <string name="welcome_weight">Kakšna je tvoja teža?</string>
+    <string name="welcome_weight_reason">Iz teže se izračunajo kalorije. Ta podatek lahko izpustiš.</string>
+    <string name="welcome_goal">Tvoj dnevni cilj</string>
+    <string name="welcome_goal_reason">Toliko korakov želiš doseči na dan. Cilj lahko pozneje spremeniš ali izklopiš.</string>
+    <string name="allow_access">Dovoli dostop</string>
+    <string name="access_granted">Dostop je dovoljen.</string>
+    <string name="next">Naprej</string>
+    <string name="done">Končano</string>
+    <string name="height_cm">Višina v cm</string>
+    <string name="height_ft">Čevlji</string>
+    <string name="height_in">Palci</string>
+    <string name="weight_kg">Teža v kg</string>
+    <string name="weight_lb">Teža v lb</string>
+    <string name="goal_steps">Koraki na dan</string>
+    <string name="height_error_cm">Vnesi višino od 100 do 250 cm.</string>
+    <string name="height_error_ft">Vnesi višino od 3 ft 4 in do 8 ft 2 in.</string>
+    <string name="weight_error_kg">Vnesi težo od 25 do 300 kg.</string>
+    <string name="weight_error_lb">Vnesi težo od 56 do 661 lb.</string>
+    <string name="goal_error">Vnesi cilj od 500 do 100.000 korakov.</string>
+    <string name="history">Zgodovina</string>
+    <string name="settings">Nastavitve</string>
+    <string name="help">Pomoč</string>
+    <string name="allow">Dovoli</string>
+    <string name="not_now">Ne zdaj</string>
+    <string name="no_data_today">Danes še ni podatkov</string>
+    <string name="last_seven_days">Zadnjih 7 dni</string>
+    <string name="card_no_access">clearsteps ne sme brati tvojih korakov. Zgodovina ostane.</string>
+    <string name="card_old_android">Ta različica Androida še ne šteje korakov sama. Namesti čakajočo posodobitev sistema.</string>
+    <string name="card_widget">Da pripomoček ostane posodobljen, mora clearsteps brati korake v ozadju.</string>
+    <string name="card_gap">Videti je, da nekaj korakov manjka.</string>
+    <string name="card_gap_action">Zakaj?</string>
+    <string name="day_line">Potek dneva: %1$s.</string>
+    <string name="day_line_usual">Potek dneva: %1$s. Ob koncu običajnega dne: približno %2$s.</string>
+    <string name="day_line_empty">Potek dneva: ni podatkov.</string>
+    <string name="day_without_data">%1$s, ni podatkov</string>
+    <string name="day_with_steps">%1$s, %2$s</string>
+    <string name="day_reached">%1$s, cilj dosežen</string>
+    <string name="day_missed">%1$s, cilj ni dosežen</string>
+    <plurals name="steps_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">korak</item>
+        <item quantity="two">koraka</item>
+        <item quantity="few">koraki</item>
+        <item quantity="other">korakov</item>
+    </plurals>
+    <string name="previous_month">Prejšnji mesec</string>
+    <string name="next_month">Naslednji mesec</string>
+    <string name="no_data_day">Za ta dan ni podatkov</string>
+    <string name="missing_steps">Manjkajo koraki?</string>
+    <string name="help_gaps">Vrzeli v zadnjih 7 dneh</string>
+    <string name="help_no_gaps">Ni najdenih vrzeli.</string>
+    <string name="help_causes">Možni vzroki</string>
+    <string name="help_phone">Telefona ni bilo ob tebi, bil je izklopljen ali pa je imel prazno baterijo.</string>
+    <string name="help_update">Tvoja različica Androida morda še ne šteje korakov sama. Namesti čakajočo posodobitev sistema.</string>
+    <string name="help_watch">Aplikacija tvoje ure ali zapestnice morda ne zapisuje v Health Connect. Preveri njene nastavitve.</string>
+    <string name="open_health_connect">Odpri Health Connect</string>
+    <string name="gap_today">Danes od %1$s do %2$s</string>
+    <string name="gap_yesterday">Včeraj od %1$s do %2$s</string>
+    <string name="gap_day">%1$s, od %2$s do %3$s</string>
+    <string name="widget_as_of">Stanje: %1$s</string>
+    <string name="widget_description">Današnji koraki in zadnjih sedem dni</string>
+    <string name="widget_preview_number">6.240</string>
+    <string name="widget_preview_label">korakov</string>
+    <string name="daily_goal">Dnevni cilj</string>
+    <string name="about_you">O tebi</string>
+    <string name="step_length_cm">Dolžina koraka v cm</string>
+    <string name="step_length_in">Dolžina koraka v palcih</string>
+    <string name="step_length_hint">Če dolžino koraka pustiš prazno, se izračuna iz tvoje višine.</string>
+    <string name="step_error_cm">Vnesi dolžino koraka od 30 do 150 cm.</string>
+    <string name="step_error_in">Vnesi dolžino koraka od 12 do 59 palcev.</string>
+    <string name="kilometres">Kilometri</string>
+    <string name="miles">Milje</string>
+    <string name="backup">Varnostna kopija in podatki</string>
+    <string name="save_backup">Shrani varnostno kopijo</string>
+    <string name="read_backup">Obnovi varnostno kopijo</string>
+    <string name="delete_history">Izbriši zgodovino</string>
+    <string name="save_warning">Datoteka ni šifrirana. Kdor jo odpre, vidi tvoje korake, višino in težo.</string>
+    <string name="read_warning">To zamenja tvojo zgodovino in nastavitve v aplikaciji clearsteps.</string>
+    <string name="delete_warning">Zgodovina v aplikaciji clearsteps bo izbrisana. Zadnjih 30 dni se nato znova prebere iz Health Connecta. Če želiš izbrisati tudi te, jih najprej izbriši v Health Connectu.</string>
+    <string name="save">Shrani</string>
+    <string name="delete">Izbriši</string>
+    <string name="cancel">Prekliči</string>
+    <string name="ok">V redu</string>
+    <string name="replace">Zamenjaj</string>
+    <string name="permissions">Dovoljenja</string>
+    <string name="steps_allowed">Branje korakov: dovoljeno</string>
+    <string name="steps_not_allowed">Branje korakov: ni dovoljeno</string>
+    <string name="background_allowed">Branje v ozadju: dovoljeno</string>
+    <string name="background_not_allowed">Branje v ozadju: ni dovoljeno. Potrebuje ga samo pripomoček.</string>
+    <string name="change_permissions">Spremeni v Health Connectu</string>
+    <string name="notice_saved">Varnostna kopija je shranjena.</string>
+    <string name="notice_not_saved">Datoteke ni bilo mogoče shraniti.</string>
+    <string name="notice_read">Varnostna kopija je obnovljena.</string>
+    <string name="notice_too_new">Ta datoteka je iz novejše različice aplikacije clearsteps. Najprej posodobi aplikacijo.</string>
+    <string name="notice_not_a_backup">Ta datoteka ni varnostna kopija clearsteps.</string>
+    <string name="notice_not_read">Datoteke ni bilo mogoče prebrati.</string>
+    <string name="delete_warning_no_access">Zgodovina v aplikaciji clearsteps bo izbrisana. clearsteps trenutno ne sme brati korakov, zato se nič ne bo znova prebralo.</string>
+    <string name="notice_deleted_not_read">Zgodovina je izbrisana. Iz Health Connecta ni bilo mogoče prebrati ničesar.</string>
+</resources>

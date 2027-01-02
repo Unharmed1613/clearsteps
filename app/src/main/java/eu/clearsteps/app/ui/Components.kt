@@ -86,7 +86,7 @@ fun HintCard(text: String, action: String? = null, onAction: () -> Unit = {}, di
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
             Text(text, Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodyMedium)
             Row(Modifier.align(Alignment.End)) {
                 dismiss?.let { TextButton(onClick = onDismiss) { Text(it) } }

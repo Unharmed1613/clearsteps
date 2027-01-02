@@ -6,7 +6,9 @@ import eu.clearsteps.app.R
 val ThisApp = InfoApp(
     name = "clearsteps",
     icon = R.drawable.ic_launcher_foreground,
-    websiteLanguages = setOf("en", "de"),
+    websiteLanguages = setOf(
+        "en", "de", "ar", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-br", "ru", "sl", "tr", "uk", "zh-hans", "zh-hant",
+    ),
     // From `gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
     libraries = listOf(
         InfoLibrary("Jetpack Compose, Material 3", Apache2),

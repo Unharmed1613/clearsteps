@@ -1,13 +1,19 @@
 package eu.clearsteps.app.widget
 
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearsteps.app.R
 import eu.clearsteps.app.ui.englishContext
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,5 +47,19 @@ class WidgetViewsTest {
     @Test fun noDataShowsADash() {
         val view = show(WidgetContent(null, asOf = null, isToday = true, bars = bars))
         assertEquals("–", view.text(R.id.widget_number))
+    }
+
+    @Test fun todayIsOnTheLeftInArabic() {
+        val arabic = englishContext.createConfigurationContext(
+            Configuration(englishContext.resources.configuration).apply { setLocale(Locale.forLanguageTag("ar")) },
+        )
+        val onlyToday = List(7) { Bar(1f, reached = true, hasData = it == 6) }
+        fun columns(context: Context): Pair<Int, Int> {
+            val view = widgetViews(context, WidgetContent(1, null, true, onlyToday), true).apply(context, FrameLayout(context))
+            val bitmap = (view.findViewById<ImageView>(R.id.widget_bars_reached).drawable as BitmapDrawable).bitmap
+            return bitmap.getPixel(5, bitmap.height - 5) to bitmap.getPixel(bitmap.width - 5, bitmap.height - 5)
+        }
+        assertEquals(Color.WHITE to 0, columns(arabic))
+        assertEquals(0 to Color.WHITE, columns(englishContext))
     }
 }

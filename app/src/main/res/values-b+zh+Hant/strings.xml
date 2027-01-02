@@ -1,0 +1,126 @@
+<resources>
+    <string name="rationale_title">clearsteps 為什麼要讀取你的步數</string>
+    <string name="rationale_steps">clearsteps 只會從 Health Connect 讀取步數，用來顯示今天的步數、歷史紀錄和你平常的一天。如果你放了小工具，它也可以在背景讀取，讓小工具保持最新。</string>
+    <string name="rationale_stays">步數只留在你的手機上。這個應用程式無法存取網際網路。</string>
+    <string name="privacy_policy">隱私權政策</string>
+    <string name="approx_km">約 %1$s 公里</string>
+    <string name="approx_mi">約 %1$s 英里</string>
+    <string name="approx_min">約 %1$s 分鐘</string>
+    <string name="approx_h_min">約 %1$s 小時 %2$s 分鐘</string>
+    <string name="approx_kcal">約 %1$s 大卡</string>
+    <string name="usual_not_yet">7 天後，這裡會顯示你平常的一天。</string>
+    <string name="usual_hardly_any">通常到這個時候，你還沒走幾步。</string>
+    <string name="usual_weekday">%1$s到這個時候，你通常走了約 %2$s 步。</string>
+    <string name="usual_all_days">到這個時候，你通常走了約 %1$s 步。</string>
+    <string-array name="on_weekdays">
+        <item>星期一</item>
+        <item>星期二</item>
+        <item>星期三</item>
+        <item>星期四</item>
+        <item>星期五</item>
+        <item>星期六</item>
+        <item>星期日</item>
+    </string-array>
+    <plurals name="steps">
+        <item quantity="other">%1$s 步</item>
+    </plurals>
+    <string name="back">返回</string>
+    <string name="welcome_access">允許讀取你的步數</string>
+    <string name="welcome_access_reason">clearsteps 只會讀取步數，資料都留在你的手機上。</string>
+    <string name="welcome_height">你的身高是多少？</string>
+    <string name="welcome_height_reason">身高用來估算距離，可以不填。</string>
+    <string name="welcome_weight">你的體重是多少？</string>
+    <string name="welcome_weight_reason">體重用來估算卡路里，可以不填。</string>
+    <string name="welcome_goal">你的每日目標</string>
+    <string name="welcome_goal_reason">你每天想走到的步數。之後可以變更或關閉。</string>
+    <string name="allow_access">允許存取</string>
+    <string name="access_granted">已允許存取。</string>
+    <string name="next">下一步</string>
+    <string name="done">完成</string>
+    <string name="height_cm">身高（公分）</string>
+    <string name="height_ft">英尺</string>
+    <string name="height_in">英吋</string>
+    <string name="weight_kg">體重（公斤）</string>
+    <string name="weight_lb">體重（磅）</string>
+    <string name="goal_steps">每天步數</string>
+    <string name="height_error_cm">請輸入 100 到 250 公分之間的身高。</string>
+    <string name="height_error_ft">請輸入 3 英尺 4 英吋到 8 英尺 2 英吋之間的身高。</string>
+    <string name="weight_error_kg">請輸入 25 到 300 公斤之間的體重。</string>
+    <string name="weight_error_lb">請輸入 56 到 661 磅之間的體重。</string>
+    <string name="goal_error">請輸入 500 到 100,000 步之間的目標。</string>
+    <string name="history">歷史紀錄</string>
+    <string name="settings">設定</string>
+    <string name="help">說明</string>
+    <string name="allow">允許</string>
+    <string name="not_now">暫時不要</string>
+    <string name="no_data_today">今天還沒有資料</string>
+    <string name="last_seven_days">最近 7 天</string>
+    <string name="card_no_access">clearsteps 沒有讀取步數的權限。你的歷史紀錄會保留。</string>
+    <string name="card_old_android">這個 Android 版本還無法自行計步。請安裝待處理的系統更新。</string>
+    <string name="card_widget">為了讓小工具保持最新，clearsteps 需要在背景讀取你的步數。</string>
+    <string name="card_gap">似乎少了一些步數。</string>
+    <string name="card_gap_action">為什麼？</string>
+    <string name="day_line">全天走勢：%1$s。</string>
+    <string name="day_line_usual">全天走勢：%1$s。平常的一天結束時約為 %2$s。</string>
+    <string name="day_line_empty">全天走勢：沒有資料。</string>
+    <string name="day_without_data">%1$s，沒有資料</string>
+    <string name="day_with_steps">%1$s，%2$s</string>
+    <string name="day_reached">%1$s，已達成目標</string>
+    <string name="day_missed">%1$s，未達成目標</string>
+    <plurals name="steps_unit">
+        <item quantity="other">步</item>
+    </plurals>
+    <string name="previous_month">上個月</string>
+    <string name="next_month">下個月</string>
+    <string name="no_data_day">這一天沒有資料</string>
+    <string name="missing_steps">步數有缺漏？</string>
+    <string name="help_gaps">最近 7 天的空缺</string>
+    <string name="help_no_gaps">沒有發現空缺。</string>
+    <string name="help_causes">可能的原因</string>
+    <string name="help_phone">手機不在身邊、已關機或沒電了。</string>
+    <string name="help_update">你的 Android 版本可能還無法自行計步。請安裝待處理的系統更新。</string>
+    <string name="help_watch">手錶或手環的應用程式可能沒有寫入 Health Connect。請檢查它的設定。</string>
+    <string name="open_health_connect">開啟 Health Connect</string>
+    <string name="gap_today">今天 %1$s 到 %2$s</string>
+    <string name="gap_yesterday">昨天 %1$s 到 %2$s</string>
+    <string name="gap_day">%1$s %2$s 到 %3$s</string>
+    <string name="widget_as_of">截至 %1$s</string>
+    <string name="widget_description">今天的步數和最近七天</string>
+    <string name="widget_preview_number">6,240</string>
+    <string name="widget_preview_label">步</string>
+    <string name="daily_goal">每日目標</string>
+    <string name="about_you">關於你</string>
+    <string name="step_length_cm">步幅（公分）</string>
+    <string name="step_length_in">步幅（英吋）</string>
+    <string name="step_length_hint">步幅留空時，會依照身高計算。</string>
+    <string name="step_error_cm">請輸入 30 到 150 公分之間的步幅。</string>
+    <string name="step_error_in">請輸入 12 到 59 英吋之間的步幅。</string>
+    <string name="kilometres">公里</string>
+    <string name="miles">英里</string>
+    <string name="backup">備份與資料</string>
+    <string name="save_backup">儲存備份檔案</string>
+    <string name="read_backup">還原備份檔案</string>
+    <string name="delete_history">刪除歷史紀錄</string>
+    <string name="save_warning">檔案沒有加密。任何人只要開啟檔案，就能看到你的步數、身高和體重。</string>
+    <string name="read_warning">這會取代你在 clearsteps 中的歷史紀錄和設定。</string>
+    <string name="delete_warning">clearsteps 中的歷史紀錄會被刪除，接著會從 Health Connect 重新讀取最近 30 天的資料。如果這些也要刪除，請先在 Health Connect 中刪除。</string>
+    <string name="save">儲存</string>
+    <string name="delete">刪除</string>
+    <string name="cancel">取消</string>
+    <string name="ok">確定</string>
+    <string name="replace">取代</string>
+    <string name="permissions">權限</string>
+    <string name="steps_allowed">讀取步數：已允許</string>
+    <string name="steps_not_allowed">讀取步數：未允許</string>
+    <string name="background_allowed">背景讀取：已允許</string>
+    <string name="background_not_allowed">背景讀取：未允許。只有小工具需要這項權限。</string>
+    <string name="change_permissions">在 Health Connect 中變更</string>
+    <string name="notice_saved">備份檔案已儲存。</string>
+    <string name="notice_not_saved">無法儲存檔案。</string>
+    <string name="notice_read">備份檔案已還原。</string>
+    <string name="notice_too_new">這個檔案來自較新版本的 clearsteps。請先更新應用程式。</string>
+    <string name="notice_not_a_backup">這個檔案不是 clearsteps 的備份檔案。</string>
+    <string name="notice_not_read">無法讀取檔案。</string>
+    <string name="delete_warning_no_access">clearsteps 中的歷史紀錄會被刪除。clearsteps 目前沒有讀取步數的權限，因此不會重新讀取任何資料。</string>
+    <string name="notice_deleted_not_read">歷史紀錄已刪除。無法從 Health Connect 讀取任何資料。</string>
+</resources>

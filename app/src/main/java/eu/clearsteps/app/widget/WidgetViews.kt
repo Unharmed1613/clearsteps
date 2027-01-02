@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.view.View
 import android.widget.RemoteViews
 import androidx.compose.ui.graphics.toArgb
 import eu.clearsteps.app.ACTION_OPEN_TODAY
@@ -34,8 +35,11 @@ fun widgetViews(context: Context, content: WidgetContent, is24Hour: Boolean): Re
     } ?: context.resources.getQuantityString(R.plurals.steps_unit, content.steps ?: 0)
     views.setTextViewText(R.id.widget_number, number)
     views.setTextViewText(R.id.widget_label, label)
-    views.setImageViewBitmap(R.id.widget_bars_reached, bars(content.bars) { it.reached })
-    views.setImageViewBitmap(R.id.widget_bars_other, bars(content.bars) { !it.reached })
+    // A picture is not mirrored by itself: today is at the end of the line, as in the app.
+    val rightToLeft = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+    val days = if (rightToLeft) content.bars.reversed() else content.bars
+    views.setImageViewBitmap(R.id.widget_bars_reached, bars(days) { it.reached })
+    views.setImageViewBitmap(R.id.widget_bars_other, bars(days) { !it.reached })
 
     fun colour(id: Int, method: String, light: androidx.compose.ui.graphics.Color, dark: androidx.compose.ui.graphics.Color) =
         views.setColorInt(id, method, light.toArgb(), dark.toArgb())
